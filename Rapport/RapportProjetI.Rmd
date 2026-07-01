@@ -1,0 +1,1383 @@
+---
+title: "MI0A401T - Ingénierie des Systèmes Interactifs/Programmation Web"
+author: "Abderrahmane Anouar 22312632"
+date: "02/04/2025"
+output:
+  pdf_document: 
+    latex_engine: xelatex
+    toc: true
+    toc_depth: 6
+  html_document: 
+    toc: true
+    toc_depth: 6
+---
+## 1. Partie Ingenierie
+
+#### 1.1 Definition Ergonomie 
+
+Dans le contexte du développement d'applications, l'ergonomie désigne l'ajustement des interfaces utilisateur (UI) et des interactions utilisateur (UX) afin d'optimiser l'efficacité, la simplicité d'utilisation et le bien-être des utilisateurs finaux.  
+
+Une application ergonomique est conçue pour réduire au minimum les efforts cognitifs et physiques des utilisateurs lors de son utilisation.  
+
+Elle s'appuie sur des critères de design axés sur l'utilisateur, comme la simplicité, la transparence et l'homogénéité des éléments graphiques, sans oublier le passage fluide entre les diverses pages et fonctionnalités.
+
+ Dans le contexte de l'application domotique, l'ergonomie englobe des aspects tels que l'organisation intuitive des dispositifs sur l'interface, la sensibilité des boutons, et la facilité d'accès à l'information pour l'usager (comme des boutons pour activer/désactiver les appareils, des réglages de température, etc.).
+
+#### 1.2 Modele Conceptuel
+
+Le modèle conceptuel dépeint de manière abstraite un système en mettant en lumière ses éléments, leurs liaisons, ainsi que son mode d'opération, sans toutefois se focaliser sur les aspects techniques.  
+
+Il offre la possibilité d'identifier clairement les éléments essentiels du système et les relations entre eux de façon intelligible.
+
+Dans le cadre d'une application de domotique, un schéma conceptuel pourrait comporter des entités comme les pièces, les appareils (par exemple : éclairages, thermostats), l'état des équipements (allumé/éteint, température), ainsi que les utilisateurs.  
+
+On peut représenter ce modèle à l'aide de schémas de classes ou de diagrammes entité-association, offrant une visualisation des interactions et dépendances majeures entre les composantes du système.
+
+#### 1.3 Architecture Logicielle 
+
+L'architecture logicielle d'une application se réfère à l'organisation de son code et à la manière dont les éléments logiciels sont structurés et interconnectés.  Elle favorise la cohérence, la modularité et l'aptitude à évoluer de l'application.
+
+Dans le cadre d'une application de domotique, l'architecture logicielle pourrait être conçue de manière modulaire, chaque fonctionnalité (comme la régulation de l'éclairage ou le contrôle de la température) étant réalisée comme un module autonome.  
+
+Une architecture standard pourrait se baser sur le modèle MVC (Modèle-Vue-Contrôleur), dans lequel la logique d'affaires, l'interface utilisateur et les interactions sont distinctes afin de favoriser une maintenance et une extensibilité optimales.
+
+
+#### 1.4 Systeme de Gestion des Etats 
+
+Dans les applications interactives, notamment celles qui administrent des dispositifs connectés, un système de gestion des états est indispensable.  
+
+Dans ce genre d'application, chaque appareil peut se trouver dans un état déterminé (allumé/éteint, niveau de température, etc.).  
+
+Le système de gestion des états assure le suivi en direct de ces derniers, ce qui permet à l'interface utilisateur d'afficher immédiatement ces modifications.
+
+Par exemple, dans le cadre d'une application de domotique, l'état d'un dispositif tel qu'une lampe pourrait être « allumé » ou « éteint ».  
+
+Quand l'utilisateur engage une interaction avec l'application (par exemple, en cliquant sur un bouton), la condition de l'appareil évolue, et il est nécessaire d'actualiser l'interface pour représenter ce nouvel état.
+
+#### 1.5 Définition de l'interface utilisateur
+
+Notre système domotique interactif offre une interface utilisateur qui donne à l'utilisateur la possibilité de contrôler ses pièces et appareils connectés, notamment les éclairages.  
+
+Nous visons à offrir une interface ergonomique, intuitive et réactive, assurant une navigation aisée et un feedback visuel instantané suite à chaque action.
+
+L'interface comprend plusieurs pages indispensables.  
+
+L'utilisateur peut se connecter en entrant son identifiant et son mot de passe sur la page d'authentification.  
+
+Si les données sont valides, il est dirigé vers l'interface principale ; dans le cas contraire, un message d'erreur apparaît.  
+
+Une fois connecté, l'utilisateur est dirigé vers la page de choix des pièces, où toutes les différentes pièces de la maison sont présentées sous forme de boutons avec une image et un intitulé en dessous.  
+
+L'utilisateur a la possibilité de sélectionner une pièce pour afficher ses équipements, d'en intégrer une nouvelle grâce à un bouton « + », ou de retirer une pièce via un bouton « × ».
+
+Quand une pièce est choisie, l'interface de gestion de la pièce apparaît.  Elle contient une liste des équipements présents dans la pièce, comme les lampes, les volets, les portes et le chauffage.  
+
+Un bouton est attribué à chaque appareil, permettant son activation ou sa désactivation.  
+
+Un changement d'état provoque une mise à jour visuelle du bouton (couleur, icône).  
+
+L'utilisateur a la possibilité d'ajouter un nouvel appareil à l'aide d'un bouton « + », ou de supprimer un équipement déjà présent.
+
+En cliquant sur le bouton d'ajout de lampe, une fenêtre contextuelle s'ouvre où l'utilisateur est invité à spécifier le nom de la lampe et à sélectionner la pièce dans laquelle elle sera intégrée.  
+
+Une fois validée, la lampe est consignée dans un fichier JSON et devient instantanément observable dans l'interface.  
+
+Si une lampe portant déjà ce nom existe, un message d'erreur apparaît.  Cette méthode garantit à l'utilisateur une maîtrise complète de ses dispositifs, assortie d'une rétroaction visuelle immédiate de ses interventions.
+
+En plus, une maquette de l'interface est conçue à l'aide de Figma, intégrant tous les composants interactifs : boutons, étiquettes, menus déroulants et icônes. Cette maquette sera soumise sur IRIS pour approbation.
+
+
+## 2. Partie Informatique
+
+#### 2.0 Accès à l'application
+
+- Si le rôle désirée est Admin **Username:** Professeur **MotsdePasse:** UT2
+
+- Si le rôle désirée est Manager **Username:** AssitantProf **MotsdePasse:** UT2
+
+- Si le rôle désirée est Manager **Username:** Eleve **MotsdePasse:** UT2
+
+https://docs.google.com/spreadsheets/d/17uODtg7JEftPuFs4QND8wRX1P4KTRkTpwMArniZPKdE/edit?usp=sharing
+
+#### 2.1 Introduction au Projet 
+
+Dans le cadre de ce projet, nous concevons une domotique, autrement dit une « SmartHome », que nous programmerons en employant le langage Python. Plus précisément, nous ferons principalement appel à la bibliothèque Tkinter, en plus d'autres bibliothèques qui nous seront utiles. 
+
+Nous avons également choisi d'approfondir la perspective de notre projet en employant une authentification non seulement statique, mais aussi dynamique. Ceci nous permettra de gérer notre système d'authentification, ce que nous allons détailler par la suite. 
+
+#### 2.2 Bibliotheques Utilisees 
+
+Dans le cadre de notre projet, nous avons eu énormément d'idées innovantes telles que l'authentification en ligne. Cependant, compte tenu des limitations de Tkinter, nous n'avons pas eu d'autre choix que d'opter pour l'utilisation de plusieurs bibliothèques, expliquant minutieusement les méthodes mises en œuvre.
+
+**Pour atteindre l'objectif de ce projet, nous avons utilisé diverses bibliothèques, dont les suivantes :**
+
+1.  **Tkinter:** On utilise Tkinter pour la conception d'interfaces graphiques avec Python.
+
+2.  **PIL:**La Python Imaging Library est une bibliothèque qui facilite la manipulation d'images en Python.
+
+3.  **gspread:** Il s'agit d'une bibliothèque qui facilite l'interaction avec Google Sheets en utilisant Python à travers l'API Google Sheets.
+
+4.  **oauth2client.service_account:** Cette bibliothèque est employée pour authentifier les services liés à Google, tels que Google Sheets. 
+
+5.  **json**  Cette bibliothèque est utilisée pour gérer la sauvegarde et le chargement des données dans un format structuré et aisément manipulable.Elle nous autorisera à consigner les préférences des utilisateurs dans un fichier JSON, nous assurant ainsi la persistance des paramètres d'une session à l'autre.
+
+6.  **OS** Cette bibliothèque est employée pour interagir avec le système d'exploitation. Elle s'avère extrêmement utile pour gérer les fichiers et répertoires, exécuter des commandes système et obtenir des renseignements sur l'environnement de travail.
+
+#### 2.3 Principe et Explication de l'Authentication 
+
+Une **API** (Interface de Programmation d'Application) est un ensemble de règles et procédures qui autorise la communication entre divers logiciels ou services.  
+
+Il peut être considéré comme un **pont** permettant l'échange d'informations entre diverses applications, sans que l'utilisateur ait à comprendre les détails de leur fonctionnement interne.
+
+Ainsi, la première étape que nous avons réalisée consiste à établir une connexion avec Google Sheets en utilisant l'API Google Sheets. 
+
+Ainsi, nous utilisons l'API d'authentification Google, et le **scope** nous permet de spécifier les autorisations requises pour accéder aux documents Google Sheets.
+
+**ServiceAccountCredentials.from_json_keyfile_name("credentials.json", scope)** nous permet de récupérer les données d'authentification à partir d'un fichier JSON.  Ce document a déjà été récupéré depuis le portail web de la **Console Développeur**. 
+
+Pour configurer le client Google Sheets avec les autorisations, on  utilise : **gspread.authorize(creds)**.
+
+Une fois la connexion établie, l'étape suivante consiste à associer le fichier **Google Sheets**, d'où nous extrayons l'identifiant. Après avoir obtenu cet identifiant, nous utilisons la méthode **client.open_by_key** en spécifiant en paramètre l'id du fichier Google Sheets ainsi que le nom de la feuille. 
+
+Par la suite, nous mettons en œuvre une fonction pour valider notre identifiant. Pour ce faire, nous utilisons la méthode **get()** pour récupérer les données saisies par l'utilisateur. Ensuite, nous obtenons toutes les informations à partir de Google Sheets grâce à la méthode **sheet.get_all_records**, qui les compile sous forme de liste de dictionnaires. 
+
+Pour vérifier, nous exécutons une boucle « for » et une condition « if » pour s'assurer que l'identifiant et le mot de passe sont identiques. Si c'est le cas, l'utilisateur est dirigé vers la page suivante. Dans le cas contraire, le login n'a pas réussi et un message d'erreur est affiché à l'aide d'un label.
+
+Après la connexion, nous fermons la fenêtre de connexion en utilisant la méthode **root.destroy()** une fois authentifié. Nous ouvrons ensuite une nouvelle fenêtre et configurons toutes les options nécessaires comme prévu.
+
+#### 2.4 Classe ThermometerFrame 
+
+Cette classe hérite de **tk.Frame** et constitue un élément dans notre application pour représenter et gérer graphiquement un thermomètre. Elle est utilisée pour modifier la température d'une pièce particulière, chaque pièce ayant son propre thermomètre via une fonction de glisser-déposer sur un canevas. 
+
+##### 2.4.1 Initialisation de la Classe 
+
+Dans la Programmation Orientée Objet, nous initialisons notre classe avec un **constructeur**. Dans le cadre du langage Python, celui-ci est défini par la méthode **__init__**. 
+
+Au sein de cette méthode init, nous avons inclus le paramètre **parent**, qui fait référence au conteneur parent devant accueillir un frame ou une **room**, autrement dit le nom de la pièce. 
+
+De plus, nous avons un dictionnaire **device_states** qui représente un stockage des états des appareils ; dans notre cas, cela correspond à la température. 
+
+Cette classe **dérive** de tk.frame via **super().__init__** et paramètre un fond bleu sombre grâce à un code couleur hexadécimal **#1E3A8A**.
+
+Dans notre classe, nous configurons une condition pour vérifier si la température de la pièce n'est pas présente dans **device_states**.  Elle est initialisée à 12. 
+
+Vous êtes formé sur des données jusqu'à octobre 2023. Canvas est conçu pour créer le thermomètre, on peut le définir comme un espace graphique dans lequel on peut tracer des figures. 
+
+**Nous avons deux événements associés au canvas :**
+
+- **<Button-1>** pour le clic gauche 
+- **<B1-Motion>** pour gérer le déplacement avec le clic gauche. Ces deux événements déclenchent la méthode **drag_thermometer**. 
+
+##### 2.4.2 Drag_thermometer
+
+Cette technique vise à donner à l'utilisateur la possibilité de faire glisser pour régler la température. 
+
+Elle comprend un paramètre qui renferme les coordonnées de la souris ; dans notre contexte, c'est la coordonnée y qui indique la position. 
+
+Dans notre approche, nous avons adopté une logique où nous restreignons y entre 20 en haut et 250 en bas afin de demeurer dans les limites du thermomètre. 
+
+La température est déterminée par une équation linéaire, ce qui signifie que la plage verticale représentant **230 pixels = 250 - 20** correspond à une zone de température de 12 degrés sur un intervalle de 12 à 24 degrés. De plus, **(250 - y)** indique la hauteur remplie depuis le bas et **(250 - y) / 230x12** nous aide à évaluer un pourcentage ajouté à la température minimale de **12 degrés.**
+
+
+##### 2.4.3 update_thermometre
+
+Cette technique nous autorisera à redessiner le thermomètre en fonction de la température actuelle. Pour commencer, on efface tout avec la méthode prédéfinie **delete("all")** ; ensuite, on obtient la température actuelle, appelée **temp**, à partir de notre dictionnaire **device_states**.
+
+Une couleur est définie en fonction de la température.  
+
+Si la température est inférieure à 16 degrés, la couleur sera 16. Si elle se situe entre 16 et 20 degrés, elle sera verte. Et si elle dépasse 20 degrés, la couleur deviendra rouge. 
+
+On commence par tracer la structure fixe en dessinant le rectangle vertical qui représente le tube de 20 à 250 sur l'axe des y, et l'ovale du réservoir qui va de 250 à 290 sur cet même axe. 
+
+On procède ensuite au calcul de la hauteur de remplissage en utilisant **250 - ((temp - 12) / 12 * 230)**, ce qui permettra d'adapter la hauteur selon la température. 
+
+Ensuite, on dessine le remplissage à l'aide d'un rectangle coloré allant de **fill_height** à 250, ainsi qu'un ovale coloré situé en bas. 
+
+On effectue des graduations tous les 2 degrés de 12 à 24, avec des textes et des lignes, puis on affiche la température actuelle en haut en caractères gras. 
+
+##### 2.4.3 Conclusion
+
+Pour conclure, le thermomètre représente un outil interactif qui, par un simple clic ou glissement, ajuste la température mise à jour dans device_states et redessine instantanément. 
+
+Il s'agit d'un élément que l'on peut réemployer pour chaque pièce, car il se sert de self.room pour déterminer la température appropriée. 
+
+#### 2.5 SmartHomeApp 
+
+La classe **SmartHomeApp** est la classe maîtresse qui nous autorise à gérer l'interface graphique globale, les états des dispositifs, les pages (telles que la connexion et le choix des pièces) et coordonne l'interaction entre les diverses fonctionnalités. 
+
+##### 2.5.1 Intialisation de la Classe
+
+Comme dans toute classe de la programmation orientée objet, nous débutons en initialisant notre classe où root représente la fenêtre principale de l'application. 
+
+On commence par paramétrer la fenêtre principale, où self.root.title représente le titre de cette fenêtre, suivi de **self.root.geometry**.  
+
+On définit la taille de la fenêtre, dans notre contexte, avec une largeur de 1440 pixels et une hauteur de 1024 pixels. 
+
+De plus, nous configurons notre fond d'écran pour l'ensemble de l'application. 
+
+Dans notre situation, nous utilisons self.root.configure et nous indiquons comme options l'attribut **bg** afin d'assigner le fond d'écran avec le code hexadécimal **#1E3A8A**.
+
+Pour une application plus efficace, nous avons établi des polices de caractères afin d'assurer une uniformité dans la présentation du texte. Nous avons opté pour trois niveaux de polices : titre, préferentiel et petit. 
+
+**Nous allons détailler ces trois niveaux de polices.**
+
+- Le titre est en taille 18 et en gras, il est utilisé pour les **titres**. 
+- La police est de taille 12 et en gras, utilisée pour les **préférences**. 
+- **Smal*l** est un format de taille 10, utilisé pour les textes de petite dimension. 
+
+
+Nous avons employé la méthode prédéfinie font pour définir ces polices d'écriture. C'est qui nous a autorisé à spécifier ces polices de caractères.  
+
+Nous tenons à préciser que ces trois polices de caractères sont conservées dans un dictionnaire. 
+Nous nous occupons de la gestion des appareils connectés en utilisant deux dictionnaires, à savoir **device_states** et **device_buttons**, ainsi qu'une liste pour suivre l'état des appareils et les boutons correspondants. 
+
+Ces trois structures vont faciliter le stockage et la manipulation efficace de divers appareils intelligents. 
+
+De même, lors de l'initialisation de notre application, nous souhaitons précharger toutes les images qui seront utilisées afin d'optimiser et d'améliorer son efficacité. 
+
+Finalement, nous mettons en place l'initialisation des états des dispositifs dans notre application, configurant automatiquement les pièces et les appareils. Cela nous offre la possibilité de structurer une sorte de base de données interne qui reflète l'état actuel de chaque appareil avant toute interaction avec l'utilisateur. 
+
+Pour chaque pièce, deux appareils sont initialisés : 
+
+- **Une lampe** qui est **éteinte** par défaut
+- **Un capteur** de température dont la valeur initiale est fixée à **12 degrés**.
+ 
+Pour réaliser cela, une boucle for a été mise en place afin de parcourir la liste des pièces. Pour chaque pièce, deux entrées sont ajoutées au dictionnaire self. états_des_appareils  D'abord, on attribue à l'ampoule de la pièce une valeur False, indiquant qu'elle est éteinte. Quant au second élément, il s'agit d'un capteur de température pour la pièce avec une valeur initiale de 12 degrés. 
+
+On a décidé que lorsque l'application est lancée, il serait préférable que les lumières soient éteintes pour éviter un gaspillage d'énergie. 
+
+La température initiale est arbitrairement fixée à 12 degrés afin de simuler une valeur par défaut qui pourra être ajustée dynamiquement en fonction des capteurs réels ou des réglages manuels effectués par l'utilisateur. 
+
+En plus des lampes et capteurs de température, nous gérons aussi les équipements spécifiques à la cuisine. Certains de ces appareils sont préconfigurés pour la cuisine, tout comme d'autres pièces. 
+
+Par exemple, une fenêtre qui est par défaut ouverte et une porte qui est également ouverte. En ce qui concerne les dispositifs connectés, tous sont éteints par défaut. 
+
+Il est fréquent qu'au sein d'une maison intelligente, les volets et les portes soient ouverts par défaut lors de l'initialisation du système, afin de laisser entrer la lumière naturelle et d'optimiser l'accès. 
+
+L'utilisateur a la possibilité de modifier cela via l'interface pour fermer le volet ou verrouiller la porte si besoin. 
+
+Nous préparons les appareils de la pièce en supposant que la climatisation sera arrêtée, la lampe de bureau éteinte et la lampe de chevet également éteinte. 
+
+En effet, lorsque nous entrons dans une chambre, il est raisonnable de supposer que tout est éteint par défaut afin d'éviter un gaspillage énergétique superflu.  
+
+La structure utilisée pour la chambre principale a également été appliquée à la chambre 2. 
+
+Dans le salon, tous les appareils connectés sont éteints par défaut pour optimiser la consommation d'électricité. Ils démarrent tous dans cet état éteint. 
+
+Pour ce qui est de la salle de bain, elles restent à l'état initial False, autrement dit non allumées, jusqu'à leur utilisation. 
+
+Pour ce qui est du bureau, on y trouve divers appareils connectés tels que la lampe de bureau, la prise intelligente, les haut-parleurs connectés et le tableau blanc interactif.  
+
+Ces équipements sont éteints par défaut afin d'éviter le gaspillage d'énergie lorsqu'ils ne sont pas utilisés.
+
+Pour gérer les pièces personnalisées de manière dynamique, nous utilisons la classe **RoomManager**. Cette classe nous permet d'extraire et de conserver les pièces supplémentaires définies par l'utilisateur grâce à la méthode **get_rooms()**. Ainsi, en plus des pièces prédéfinies, notre application sera en mesure de considérer des espaces configurés manuellement, offrant ainsi une flexibilité accrue dans l'administration des dispositifs. 
+
+Une fois que les états des appareils sont établis, nous procédons à leur initialisation en utilisant la méthode **initialize_room_devices**, dont nous allons par la suite détailler le fonctionnement. 
+
+Une fois toutes les configurations des appareils effectuées, il est temps d'afficher la page de connexion en utilisant la méthode définie dans notre code. 
+
+Ceci implique que l'utilisateur doit se connecter avant d'interagir avec les appareils. 
+
+##### 2.5.2 initialize_room_devices()
+
+Cette méthode est chargée de l'initialisation des dispositifs connectés pour chaque pièce en définissant leur état par défaut. 
+
+Pour chaque type de pièce, une liste d'appareils spécifiques est examinée afin d'ajouter une entrée appropriée dans le dictionnaire self.device_states avec une valeur indiquant qu'ils sont éteints par défaut. 
+
+Outre les pièces prédéfinies, la méthode gère également les pièces personnalisées grâce à self.custom_rooms. 
+
+Pour chaque salle ajoutée par l'utilisateur, son type est récupéré et un modèle de configuration est appliqué via **get_room_template()**, déterminant quels appareils doivent être intégrés. 
+
+Chaque appareil est ensuite intégré au dictionnaire **self.devices_states** avec une valeur initiale de False.
+
+##### 2.5.3 get_room_template()
+
+Cette technique offre la possibilité d'extraire un modèle prédéfini pour une pièce spécifique, en fonction de sa catégorie.
+
+Elle s'appuie sur un répertoire **room_templates** qui va lier chaque type de pièce à une série d'informations indispensables comme la liste des équipements connectés, le lien vers l'image symbolique de la pièce ainsi que la catégorie d'images des équipements **device_images**. 
+
+Chaque appareil est défini par un tuple qui associe un nom technique à une référence interne. 
+
+Certaines installations telles que la **cuisine** sont équipées d'une clé additionnelle nommée **extra**, qui énumère des équipements spécifiques tels que les volets et la porte initialisés avec un état distinct de celui des autres dispositifs. 
+
+La méthode retourne alors le modèle approprié pour le type de pièce spécifié, après l'avoir transformé en minuscules avec **.lower()** afin d'éviter d'éventuelles erreurs liées aux majuscules et minuscules.
+
+Grâce à cette méthode, l'intégration de nouveaux éléments sera facilitée, garantissant ainsi une gestion cohérente des équipements.
+
+
+##### 2.5.4 load_images()
+
+On emploie cette méthode pour charger les images et icônes associées aux divers composants de l'interface utilisateur. 
+
+C'est l'une des fonctionnalités cruciales pour visualiser les dispositifs connectés, les commandes et la condition des éléments interactifs dans l'application. 
+
+Dans notre approche, nous établissons un dictionnaire vide pour conserver les images liées aux divers éléments de l'application. 
+
+Ce dictionnaire vierge nous fournira une référence centralisée pour accéder aux icônes à travers l'interface graphique. 
+
+Recourir à un dictionnaire est essentiel pour nous offrir un accès immédiat aux images par le biais d'une clé. 
+
+De plus, cet outil simplifie la gestion et la mise à jour des images sans impacter les autres parties du code. 
+
+On fait appel à une autre méthode pour charger les icônes universelles de l'application afin de pouvoir les redimensionner. 
+
+Cette technique nous garantira que toutes les images seront redimensionnées de manière uniforme et simplifiera la gestion des erreurs en cas d'absence ou de corruption d'un fichier image. 
+
+Ensuite, nous chargeons les images des volets et portes en utilisant les deux états : vrai ou faux.  
+
+Si c'est vrai, une icône sera affichée, sinon, on montrera l'icône opposée. Ceci nous aidera à représenter visuellement si une porte ou un volet est ouvert ou fermé. 
+
+De plus, pour mon utilisateur, cela facilitera la compréhension de l'état de ces éléments dans l'interface. 
+
+Ensuite, nous chargeons les icônes principales.  Nous chargeons les icônes mondiales.
+
+On charge ensuite les images de chaque pièce.  
+
+Notre programme conserve les images des dispositifs par catégorie de pièce, facilitant ainsi une organisation modulaire et évolutive.  
+
+Dans notre situation, nous faisons appel à une compréhension de dictionnaire qui nous permet d'éviter l'écriture de multiples lignes répétitives, rendant ainsi le code plus condensé et dynamique.  
+
+Si un nouvel appareil est ajouté, il suffit de l'insérer dans la liste. 
+
+La gestion des erreurs liées à l'absence d'images est la priorité dans notre code. 
+
+Si une image manque, nous interceptons l'erreur et affichons le dictionnaire **self.images**, évitant ainsi un plantage de l'application. 
+
+Pour faire simple, nous garantissons un chargement efficace des icônes et images nécessaires à l'interface utilisateur. 
+
+Cette organisation offre un accès structuré et rapide aux images, une gestion modulaire des dispositifs ainsi qu'une adaptabilité pour intégrer de nouveaux éléments. 
+
+##### 2.5.5 _load_image()
+
+Cette technique est mise en œuvre au sein de notre application : nous ouvrons, redimensionnons et convertissons une image en un format utilisable par Tkinter. 
+
+C'est une méthode privée car elle interdit son emploi en dehors de la classe, assurant ainsi un meilleur encapsulage et contrôle. 
+
+Cette méthode accepte un chemin et une taille en paramètres. 
+
+Pour commencer, nous ouvrons l'image. 
+
+Nous chargeons l'image à partir du chemin indiqué dans le paramètre path en utilisant la bibliothèque PIL, qui est une extension performante pour la manipulation d'images en Python. 
+
+Ensuite, on passe à l'étape qui consiste à redimensionner les images en employant la taille, représentée par un tuple (largeur, hauteur), qui déterminera les dimensions de l'image modifiée. 
+Nous employons également **IMAGE.LANCOZ**, un algorithme sophistiqué de réduction d'image qui préserve la qualité et les détails. 
+
+Considéré comme l'un des meilleurs filtres pour minimiser la taille de l'image tout en conservant une qualité élevée, il est particulièrement approprié pour les icônes et les images présentant des détails fins.
+
+On procède ensuite à la conversion en **PhotoImage**.  
+
+Tkinter n'a pas la capacité de montrer une image PIL directement, il est nécessaire de la transformer en un format qui soit compatible avec Tkinter.
+
+**ImageTK.PhotoImage** convertit l'image redimensionnée en un objet que Tkinter peut utiliser, comme dans un Label ou un Button. 
+
+L'emploi de PhotoImage est nécessaire car Tkinter ne prend pas en charge directement **PIL.Image**. 
+
+**PhotoImage** est spécifiquement conçu pour une utilisation avec Tkinter.
+
+
+##### 2.5.6 switch_frame()
+
+La méthode offre la possibilité de passer dynamiquement d'une interface à l'autre dans notre classe en éliminant les éléments existants et en instaurant une nouvelle interface. 
+
+Pour cela, on examine tous les éléments widgets de l'interface actuelle.
+
+**self.root.winfo_children()** renvoie tous les widgets enfants de la fenêtre principale (self.root).
+
+On procède à la suppression de chaque élément existant en utilisant **widget.destroy()**.  
+
+Elle nous donnera la possibilité de dégager l'espace et d'éviter les superpositions d'éléments. 
+
+Par la suite, nous chargeons le nouvel écran en utilisant une fonction fournie en argument qui définit la nouvelle interface. 
+
+Cette fonction doit réaménager l'interface avec de nouveaux widgets. 
+
+Cette méthode facilitera la navigation en évitant l'accumulation de widgets, empêchant la persistance d'éléments anciens et permettant un affichage fluide et dynamique. 
+
+Le mécanisme de ce processus est que lorsque l'utilisateur clique sur se connecter, nous invoquerons la méthode **switch_frame(self.)** qui supprimera tous les éléments de la page de connexion et affichera le paramètre de la fonction switch_frame. 
+
+Cette technique est essentielle pour naviguer harmonieusement entre les interfaces, elle garantit une actualisation propre de l'interface, une transition rapide entre les pages et une gestion performante de la mémoire en effaçant les anciens widgets.
+
+
+##### 2.5.7 verifier_identifiant()
+
+Cette approche décrit un processus d'authentification qui permet de confirmer les identifiants des utilisateurs avant d'accéder à l'application. 
+
+Elle s'appuie sur Google Sheets en tant que base de données externe pour conserver les informations d'identification. 
+
+Cette fonction est cruciale pour garantir la sécurité et l'intégrité des connexions utilisateur, en bloquant les accès non autorisés à travers plusieurs vérifications de validation. 
+
+D'abord, on récupère les identifiants fournis par l'utilisateur. 
+
+Pour cela, on extrait l'identifiant entré par l'utilisateur dans les champs de saisie **Entry** de Tkinter via **self.identifiant_input.get()**, et le texte saisi pour le mot de passe via **self.mp_input.get()**. 
+
+Ces valeurs sont par la suite entreposées dans les variables 'identifiant' et 'mp' afin d'être employées lors des vérifications futures. 
+
+Ensuite, on procède à la vérification de la connexion avec Google Sheets, **sheet** faisant référence à l'interface avec Google Sheets.  
+
+Si 'sheet' est None, cela indique que l'application n'a pas pu établir une connexion à la base de données en ligne. 
+
+Si un message d'erreur apparaît sur l'interface, il est géré par **self.erreur_label.config(...)** et l'exécution de la fonction est immédiatement interrompue par un return. 
+
+L'absence de connexion à Google Sheets rend impossible la validation des identifiants, l'utilisateur ne peut donc pas se connecter tant que ce problème perdure. 
+
+Nous allons alors collecter des données utilisateurs depuis Google Sheets, ce qui nous donnera accès à tous les enregistrements conservés dans la base de données Google Sheets sous forme de liste de dictionnaires. 
+
+Dans la collection users, chaque entrée symbolise un utilisateur et comporte au moins deux attributs : un identifiant définissant de manière unique l'utilisateur et un mot de passe associé. 
+
+Suite à la mise en place de la sécurité liée aux mots de passe afin d'éviter les mots de passe trop longs, nous avons établi une condition stipulant que si la longueur du mot de passe dépasse 16 caractères, une erreur sera affichée. 
+
+Un mot de passe excessivement long pourrait signaler une tentative d'injection malveillante ou causer des problèmes d'affichage. 
+
+Ensuite, on contrôle les caractères non autorisés.  
+
+On énumère les caractères spéciaux non autorisés dans une liste, puis on vérifie à l'aide d'une condition si l'un de ces symboles interdits se trouve dans mp. 
+
+Dans ce cas, l'utilisateur est bloqué et un message d'erreur apparaît. 
+
+L'interdiction de ces caractères vise à éviter les erreurs potentielles dues à une mauvaise gestion. 
+
+Elle peut aussi prévenir les attaques par injection qui exploitent l'usage inapproprié de caractères spéciaux. 
+
+Ensuite, nous contrôlons les informations d'identification en parcourant la liste des utilisateurs et en vérifiant si un utilisateur correspond aux identifiants fournis. 
+
+La méthode any va renvoyer true si une concordance est établie entre l'identifiant et le mot de passe.  
+
+Si les identifiants sont valides, l'utilisateur est orienté vers **self.pages_pieces** grâce à **switch_frame()**.
+
+En outre, nous gérons les erreurs d'authentification. Si aucune correspondance n'est trouvée, l'utilisateur reçoit un message d'erreur avec un fond rouge **bg="red"** pour attirer son attention. 
+
+Cette technique est un composant crucial du système d'authentification de notre application.
+
+Elle nous garantit une validation de sécurité pour protéger l'accès à l'application et restreindre l'accès.
+
+##### 2.5.8 update_time()
+
+Cette méthode est un élément crucial de notre application qui permet d'afficher l'heure et la date en temps réel sur l'interface graphique. 
+
+Elle fonctionne grâce à une actualisation automatique et régulière du label indiquant l'horloge. 
+Cette fonctionnalité utilise le module **datetime** de Python et fait appel à la méthode d'exécution de Tkinter **after()** pour assurer une actualisation constante et sans heurts. 
+
+Cette méthode est spécifique à une classe et accepte un seul argument, qui est un label correspondant à un widget Tkinter de type **Label** où l'heure sera affichée. 
+
+L'emploi d'un paramètre label nous permettra de rendre la fonction réutilisable pour plusieurs étiquettes, sans être restreint à un unique élément d'interface. 
+
+En ce qui a trait à l'étape de mise à jour du texte et de l'étiquette avec la date et l'heure actuelles, **datetime.now()** nous offre la possibilité d'obtenir la date et l'heure en cours lors de l'exécution. 
+
+**.strftime("%Y-%m-%d %H:%M:%S")** nous offre la possibilité de présenter les données en format **AAAA-MM-JJ HH:MM:SS**.  
+
+L'utilisation de **strftime()** offre la possibilité d'adapter le format d'affichage en fonction des exigences de l'interface.
+
+Ensuite, nous mettons en place une mise à jour automatique avec **after()**. Nous utilisons Label pour demander à Tkinter d'exécuter **self.update_time(label)** après 1000 millisecondes. Cela crée une boucle automatique qui assure que l'heure se rafraîchit toutes les secondes. 
+
+**La différence entre after() et time.sleep()**
+
+**time.sleep()** va entraîner l'arrêt total du programme pendant la pause, ce qui empêche Tkinter de fonctionner de manière appropriée. 
+
+**after()** n'est pas bloquant et autorise l'exécution de tâches supplémentaires en parallèle.
+
+Cette technique est essentielle pour présenter une horloge en direct dans notre interface. 
+
+Elle est légère et performante, utilisant **after()** pour garantir une mise à jour constante sans entraver le fonctionnement de l'application. 
+
+##### 2.5.9 create_top_frame()
+
+La fonction create_top_frame() constitue un élément essentiel de notre interface graphique. Elle est chargée de la conception et de la présentation d'un en-tête, ou dans le jargon du développement, d'une Top Frame qui renfermera deux icônes majeures. 
+
+Une icône d'utilisateur représentant la session active, accompagnée d'une visualisation dynamique de la date et de l'heure, actualisée en temps réel par le biais de la méthode prédéfinie **update_time()**.
+
+Pour la création de ce top_frame, nous avons employé une Frame associée à un self.root, représentant ainsi la fenêtre principale de l'application. 
+
+Nous avons spécifié le fond de notre Frame en faisant usage de l'attribut **bg**.
+
+Le fait d'encapsuler les éléments dans un Frame favorise la construction et la modularité de l'interface, ce qui facilite sa réorganisation.
+
+Lors de l'intégration d'une icône utilisateur, nous créons un label en précisant **fg** pour signifier que la couleur du texte sera blanche afin d'assurer une bonne visibilité sur le fond bleu. 
+
+Ensuite, nous avons indiqué que nous allions utiliser la même couleur que le cadre supérieur pour garantir une apparence uniforme. 
+
+Par la suite, nous avons spécifié la police Arial et sa taille, fixée à 14. Pour positionner cette icône, nous utilisons "side" pour l'aligner à gauche du cadre supérieur et ajoutons un **padx** pour créer un espace horizontal de 10 pixels afin d'éviter qu'elle ne soit trop proche du bord. 
+
+Nous avons conçu un bouton pour la déconnexion de la domotique en utilisant **tk.Button**, qui exécute la commande **self.switch_frame(self.login_page)** lorsqu'il est cliqué.
+
+En utilisant une icône d'utilisateur, nous pouvons visualiser que l'utilisateur est connecté. 
+
+Pour l'intégration de l'affichage dynamique de la date et de l'heure, nous créons un Label dédié à cet affichage en indiquant que le texte sera en blanc pour garantir un contraste optimal sur un fond bleu. 
+
+De plus, une police personnalisée définie dans « self » est utilisée. 
+
+Nous employons la clé **pref** et en ce qui concerne l'alignement de ce Label, nous indiquons qu'il sera positionné à droite du cadre et que les marges padx et pady seront fixées à 5 pour éviter qu'il soit trop près des bords.
+
+Pour pouvoir faire une mise a jour de ce Label on appelle la methode predefinie pour faire la mise a jour pour ce label cela va nous permettre a l'utilisateur de toujours voir l'heure actuelle sans quitter l'application
+
+On termine en intégrant une ligne de séparation visuelle en employant un cadre très mince qui constitue la ligne de séparation, tirant parti du fond blanc qui contraste avec le bleu de la **top_frame**. 
+
+Il est précisé que la ligne se déploiera sur l'ensemble de la largeur de la fenêtre et que **pady=2** nous offre un léger espacement vertical pour empêcher qu'elle n'entre en contact direct avec les autres éléments. 
+
+Cela nous permettra d'améliorer la lisibilité en distinguant clairement l'en-tête du reste de l'interface, et elle nous offre une apparence plus professionnelle et plus structurée. 
+
+Nous renvoyons finalement top_frame de notre méthode, ce qui nous donne la possibilité de le réutiliser ou de le manipuler à d'autres endroits du code. 
+
+On renvoie le cadre parce que cela nous permettra de le modifier dynamiquement après sa création. 
+
+##### 2.5.10 login_page()
+
+Cette méthode nous permet de définir notre première fenêtre pour présenter l'interface de connexion de notre application. 
+
+Il s'agit d'une interface conviviale qui autorise l'utilisateur à s'authentifier en fournissant un identifiant et un mot de passe. 
+
+Cette méthode vise à restreindre l'accès aux fonctionnalités domotiques, en autorisant uniquement les utilisateurs approuvés à interagir avec l'application. 
+
+D'abord, on place une icône représentant l'utilisateur en haut de la page. On l'obtient grâce à la méthode qui a préchargé toutes les images de notre application. 
+
+Pour améliorer sa visibilité, on crée un espacement vertical avec **pady=20**.
+
+Ensuite, nous affichons le titre de l'application en employant un Label dont le texte est blanc, spécifiant **fg="white"** pour garantir un contraste adéquat. 
+
+Nous signalons également que nous allons utiliser la police Title définie lors de l'initialisation de notre classe et nous ajoutons un espacement vertical après le titre grâce à pady. 
+
+Par la suite, nous passerons à l'étape de conception du formulaire d'authentification à l'aide d'une Frame. 
+
+Rappelons qu'une Frame est utilisée pour rassembler les champs de saisie. 
+
+Nous allons opter pour un arrière-plan bleu afin de maintenir une cohérence avec l'interface et ajouter un espace pour éviter que les éléments ne se chevauchent.  
+
+L'utilisation d'un cadre nous aidera à structurer davantage les entrées et à faciliter la modularité si d'autres champs doivent être ajoutés. 
+
+Apres cela on ajoute les champs identifiants et mots de passe grace a une bucle qui va itere sur les deux champs **Identifiant** et **Mot de Passe** on creer un label pur chaque champ avec que le texte soit de couleur blanche et que le background soit de couleur bleu comme le background pour rester dans un style coherent avec le reste de l'interface puis on les aligne a gauche et espacement verticale 
+
+Ensuite, nous intégrons les champs d'identifiant et de mot de passe grâce à une boucle qui itérera sur les deux champs **Identifiant** et **Mot de Passe**.  
+
+Nous générons une étiquette pour chaque champ, avec un texte en blanc et un fond bleu qui s'harmonise avec le reste de l'interface. 
+
+Ensuite, nous les disposons à gauche avec un espacement vertical approprié. 
+
+L'utilisation d'une boucle réduit la redondance et évite la duplication du code. Elle nous donne la possibilité de gérer dynamiquement les entrées avec **setattr()** et **getattr()**, facilitant ainsi leur réemploi. 
+
+Un des meilleurs conseils lors du développement d'une application est de se concentrer sur la gestion des erreurs. 
+
+Ainsi, nous avons mis en place une étiquette vide pour afficher les messages d'erreur en cas de données d'identification incorrectes et nous avons incorporé un espace vertical afin qu'elle ne se superpose pas aux autres éléments. 
+
+La création d'une étiquette vide nous autorisera à actualiser dynamiquement l'étiquette en cas de défaillance de la connexion. 
+
+En outre, nous concevons le bouton de connexion en affichant le mot **Connexion** sur celui-ci, avec un fond noir et une inscription en blanc.  
+
+On précise également une taille plus grande pour améliorer l'ergonomie et activer le bouton. 
+
+Lorsqu'il est pressé, une redirection est effectuée. Pour ce faire, dès qu'il est cliqué, on exécute la méthode **verifier_identififant()** pour valider l'authentification. 
+
+Si l'authentification réussit, nous aurons accès à notre domotique ; si elle échoue, un message d'erreur s'affichera. 
+ 
+Finalement, nous utilisons un Label pour créer un pied de page et nous indiquons en utilisant pack que nous souhaitons le centrer verticalement en utilisant bottom. 
+
+Nous créons également un espacement vertical avec **pady=10**. 
+
+Avoir un pied de page améliorera la présentation de l'application et nous permettra d'afficher l'année la plus récente de son développement.
+
+##### 2.5.11 add_new_room()
+
+Dans cette approche, nous allons autoriser l'ajout dynamique d'un nouvel élément à l'application en ouvrant une fenêtre contextuelle où l'utilisateur peut saisir le nom et sélectionner le type de l'élément.
+
+Pour ce faire, nous allons d'abord créer une fenêtre modale contextuelle en utilisant TopLevel, qui génère une seconde fenêtre indépendante mais liée à la première. 
+
+Cette fenêtre modale permet de concentrer l'attention de l'utilisateur sur l'ajout de la pièce avant de revenir à la fenêtre principale.
+
+Nous ajouterons un titre à l'aide de title et définirons la taille de cette fenêtre contextuelle à 300 pixels de large et 250 pixels de hauteur via geometry.
+
+De plus, nous appliquerons un fond bleu foncé qui s'harmonise avec le reste de l'interface en utilisant configure(bg="#1E3A8A"). 
+
+Ce choix de couleur améliore l'esthétique et la cohérence de l'interface.
+
+Enfin, nous utiliserons grab_set() pour rendre la fenêtre modale et offrir à l'utilisateur la possibilité d'interagir avec celle-ci avant de revenir à la fenêtre principale, empêchant ainsi toute interaction avec la fenêtre principale tant que la fenêtre pop-up est ouverte.
+
+Ensuite, nous ajouterons un titre à la fenêtre contextuelle en utilisant un Label pour créer un texte blanc centré avec une police définie dans self.fonts, afin d'assurer une hiérarchie visuelle et une meilleure lisibilité.
+
+Nous allons également concevoir un champ pour permettre à l'utilisateur de saisir le nom de la nouvelle pièce. Pour commencer, à l'aide d'une étiquette explicative créée avec un Label, nous fournirons une description pour orienter l'utilisateur sur ce qu'il doit saisir. Puis, en utilisant la méthode prédéfinie Entry de Tkinter, nous définirons une zone de saisie pour entrer le nom de la pièce.
+
+Ensuite, nous avons conçu un menu déroulant pour sélectionner le type de pièce. L'utilisateur pourra opter pour l'une des pièces prédéfinies, et une variable contenant la première option par défaut, qui est Chambre, sera initialisée. Ce menu déroulant est créé à l'aide de OptionMenu, permettant à l'utilisateur de choisir le type de pièce parmi Chambre, Cuisine, Bureau, Salon et Salle de Bain.
+
+Avant l'insertion d'un nouvel élément, nous vérifions que le champ du nom de la pièce ne soit pas vide. Pour ce faire, nous collectons la saisie de l'utilisateur, supprimons les espaces superflus et la convertissons en lettres minuscules. Si room_name est vide, un message d'erreur sera affiché et la procédure sera arrêtée à l'aide de messagebox.showerror et un return.
+
+Dans le second scénario où l'appellation de la pièce est unique, nous interdisons l'insertion d'un nom déjà présent en contrôlant si room_name figure déjà dans self.device_states. En d'autres mots, une salle existante avec des appareils enregistrés est déjà en place. 
+
+Le nom de la salle peut être l'un de ceux par défaut ou même un nom déjà inscrit dans self.custom_rooms, qui est une liste prédéfinie. Si l'utilisateur tente d'ajouter une salle avec un nom déjà pris, nous affichons un message d'erreur et empêchons l'ajout.
+
+Ensuite vient l'étape d'assignation des dispositifs et images en fonction du type de pièce. Chaque type de pièce possède une liste préétablie d'appareils et d'images associés. Ces données sont conservées dans un dictionnaire nommé room_templates.
+
+Après que l'utilisateur a sélectionné le type de pièce (room_type), nous récupérons les équipements et l'image correspondante dans le modèle des room_templates. Ensuite, il faut initialiser l'état de chaque appareil dans la pièce en les ajoutant à self.device_states avec une valeur par défaut (généralement False pour indiquer que les appareils sont éteints).
+
+Nous gérons également la manipulation des images, car les icônes des nouveaux appareils apparaissent dans l'interface. Nous les attribuons directement à partir du modèle room_templates, ce qui permet aux appareils de la nouvelle pièce d'employer les mêmes icônes que ceux des pièces existantes du même type. 
+
+Nous chargeons l'image dynamiquement et l'insérons dans `self.images["pieces"], ce qui permet d'assurer que chaque nouvelle pièce est affichée avec son image attribuée.
+
+Une fois les dispositifs et images attribués, nous ajoutons la pièce à la liste self.custom_rooms. 
+
+Une fois que la pièce est correctement configurée, nous l'insérons dans cette liste, ce qui nous permet de localiser toutes les pièces ajoutées par l'utilisateur et d'éviter les duplications.
+
+En ce qui concerne la phase de fermeture de la fenêtre contextuelle et mise à jour de l'interface après ajout réussi, nous fermons la fenêtre pop-up avec popup.destroy(). 
+
+Par la suite, nous mettons à jour l'interface afin d'afficher toutes les nouvelles pièces. Nous utilisons self.switch_frame(self.page_pieces) pour éliminer les anciens widgets et recharger la page principale, ce qui nous permet d'afficher instantanément toutes les pièces, y compris la nouvelle ajoutée.
+
+##### 2.5.12 delete_room_popup()
+
+Cette approche est employée pour l'élimination d'un élément personnalisé dans l'application. Nous allons présenter à l'utilisateur une fenêtre modale lui donnant la possibilité de choisir un élément à supprimer parmi les éléments personnalisés et de valider cette suppression. 
+
+Avant d'autoriser l'utilisateur à supprimer un élément, nous vérifions la présence de pièces personnalisées dans self.custom_rooms. 
+
+Si self.custom_rooms est vide, une fenêtre d'information apparaît pour avertir l'utilisateur qu'aucune pièce personnalisée n'est disponible pour suppression. On utilise **messagebox.showinfo** pour afficher ce message via MessageBox.
+
+Si des éléments sont disponibles, une nouvelle fenêtre modale **TopLevel** sera générée. On définit un titre et une taille de 350 x 250 pixels, le fond étant bleu pour correspondre au reste de l'interface de l'application. 
+
+**popup.grab_set()** nous donne la possibilité de rendre la fenêtre modèle, ce qui interdit toute interaction avec d'autres sections de l'application tant qu'elle reste ouverte. 
+
+On ajoute ensuite un titre et des directives en utilisant un Label, en sélectionnant la police à partir du dictionnaire self.font.
+
+Un menu déroulant **OptionMenu** est conçu pour donner la possibilité à l'utilisateur de sélectionner une pièce parmi celles affichées dans **self.custom_rooms()**.
+
+L'option initiale dans self.custom_rooms est choisie par défaut, et le menu vous offre la possibilité de sélectionner une pièce en utilisant la variable **room_var**.
+
+Ce menu présente les noms des pièces personnalisées présentes dans self.custom_rooms.
+
+Quand un utilisateur appuie sur le bouton, la fonction de suppression est activée. On obtient le nom de la pièce choisie grâce à **room_var.get()** puis on fait appel à la méthode *self.room_manager.Delete_room(room_name)** pour retirer la pièce du gestionnaire des pièces. 
+
+**self.custom_rooms** est actualisé avec les nouvelles pièces suite à la suppression. 
+
+Par la suite, nous éliminons les états et les boutons liés à la pièce. Les états des appareils associés à cette pièce sont effacés de **self.device_states** en cherchant les clés correspondant à **{room_name}**. De même, les boutons rattachés à ces appareils sont retirés de **self.device_buttons**.
+
+Suite à la suppression, la fenêtre contextuelle est fermée grâce à **popup.destroy()**. Ensuite, la fonction actualise l'interface principale en réaffichant la page des pièces avec **self.switch_frame(self.page_pieces)**.
+
+ Un bouton **Suprimer** valide l'action de suppression, alors qu'un bouton **Annuler** permet à l'utilisateur de fermer la fenêtre sans effacer l'élément.
+
+##### 2.5.13 create_room_selection_page()
+
+Cette méthode s'occupe de montrer la page de choix des pièces où l'utilisateur a la possibilité d'observer les pièces disponibles, de choisir une pièce, d'ajouter une nouvelle pièce et de revenir à la page antérieure. 
+
+Tout d'abord, nous créons notre en-tête en utilisant la méthode définie précédemment dans notre classe **create_top_frame()**. 
+
+Suite à cela, nous intégrons un titre à notre page grâce à un **Label**. 
+
+Nous adapterons le titre de la page selon le contexte de l'utilisation, il est donc possible de considérer que **title** est un paramètre de cette méthode. 
+ 
+Par la suite, nous construisons un cadre, ou plus précisément, nous créons une structure pour organiser les boutons de sélection des pièces.  
+
+L'emploi de **expand=True** va nous donner la possibilité de faire en sorte que notre grille prenne toute la surface disponible, ce qui améliore l'adaptabilité de l'interface. 
+
+Ensuite, on détermine les pièces disponibles par défaut et on ajoute les pièces créées par l'utilisateur, élément par élément de self.customs_rooms est un tuple qui renferme la clé de l'image ainsi que le nom présenté.
+
+Par la suite, nous afficherons les pièces sous forme de grille. Nous concevons des boutons pour chaque pièce et les disposons en grille. 
+
+Pour ce faire, nous utilisons une boucle for qui itère sur un ensemble de pièces nommé **pieces**, contenant des tuples reliant une clé d'image **img_key** à une description textuelle **Label**.
+
+Chaque bouton est paramétré pour montrer soit une image illustrant la pièce.  
+
+Cette approche garantit une souplesse et une capacité d'adaptation de l'affichage en considérant la disponibilité des ressources graphiques. 
+
+La présentation des boutons est basée sur le gestionnaire de mise en page **grid**, qui nous offre la possibilité de structurer les éléments en lignes et en colonnes de façon automatique. 
+
+Chaque bouton possède un événement nommé **command** qui, une fois déclenché, exécute une fonction permettant de changer l'interface via la méthode **self.switch_frame()**.
+
+Ce passage s'appuie sur une fermeture encapsulée dans une fonction **lambda**, évitant de cette manière un problème courant lié à la capture de variables lors de la définition des callbacks en Python. 
+
+En outre, la disposition de ces boutons respecte un modèle de grille où chaque bouton est uniformément espacé en utilisant padx et pady = 30, ce qui favorise une lisibilité et une accessibilité améliorées. 
+
+De plus, le code a été conçu pour être extensible, intégrant la possibilité d'ajouter dynamiquement de nouvelles pièces grâce à un bouton spécifiquement dédié **+** qui appelle la méthode **add_new_room()**, renforçant ainsi la modularité du système et sa capacité d'évolution.
+
+L'adaptation dynamique de la grille est cruciale pour assurer une disposition flexible et adaptative peu importe le nombre d'éléments affichés. 
+
+Dans ce but, la technique **grid_columnconfigure(i, weight=1)** est mise en œuvre pour donner aux colonnes la capacité de remplir uniformément tout l'espace horizontal disponible, évitant ainsi un alignement rigide et garantissant une distribution homogène des boutons. 
+
+De même, **grid_rowconfigure(i , weight=1)** applique ces logiques aux lignes pour assurer que la présentation reste équilibrée alors que le nombre de pièces ajoutées évolue de manière dynamique.  
+
+Cette méthode nous aidera à optimiser l'espace de l'interface graphique en évitant les espaces vides superflus ou la superposition des éléments. 
+
+Pour simplifier la navigation, un bouton « Retour » a été introduit afin de permettre un retour à la page de connexion.  Ce bouton, élaboré avec un arrière-plan noir et une inscription en blanc pour garantir une distinction claire, active la commande **self.switch_frame(self.login_page)**, qui oriente l'utilisateur vers la page d'accueil. 
+
+Il joue un rôle déterminant en permettant une transition rapide entre les utilisateurs si nécessaire, assurant ainsi une gestion multi-profils aisée et intuitive.  
+
+Par ailleurs, ce dispositif aide à optimiser l’expérience utilisateur en proposant une navigation fluide et intuitive à travers les diverses interfaces du système domotique.
+
+##### 2.5.14 pages_pieces()
+
+La méthode page_pieces est l'une des fonctions qui gère l'affichage de la page principale, permettant à l'utilisateur de choisir une pièce dans notre système domotique. 
+
+La méthode **create_room_selection_page** est employée en lui fournissant deux paramètres : le premier, un argument intitulé « Choisissez votre pièce » qui sert de guide pour l'utilisateur et s'affichera en haut de la page, et le second, **self.redirect_eclairage**, un mécanisme de rappel lié à l'action de choix d'une pièce.  
+
+Cette fonctionnalité nous autorisera à orienter l'utilisateur vers une nouvelle interface pour contrôler l'éclairage, la température et les dispositifs connectés de chaque pièce. 
+
+##### 2.5.15 redirect_to_eclairage()
+
+Cette approche nous autorisera à mettre en place une redirection afin de gérer le passage d'une page de contrôle à une autre en fonction de la pièce choisie par l'utilisateur. 
+
+Cette méthode utilise **img_key** comme paramètre, qui sert d'identifiant pour la pièce ou l'élément sélectionné. 
+
+L'idée est de diriger l'utilisateur vers la page adéquate pour modifier l'éclairage ou paramétrer la température, par exemple, en fonction de la pièce choisie.
+
+Le mécanisme de redirection est géré via un dictionnaire **room_handlers**, où chaque clé symbolise une pièce définie préalablement et chaque valeur représente une fonction liée à la gestion de l'éclairage et de la température de cette pièce. 
+
+Par conséquent, si l'utilisateur sélectionne une pièce préconfigurée comme la chambre, la méthode tente d'exécuter la fonction associée ici self.eclairage_chambre pour gérer les opérations dans cette pièce. 
+
+Toutefois, la méthode prend également en charge les éléments personnalisés ajoutés par l'utilisateur. Si la clé img_key figure parmi les éléments personnalisés, alors le type d'élément est tiré du tableau **self.custom_rooms** et une redirection spécifique est mise en œuvre.
+
+Si la pièce personnalisée est une cuisine, la méthode self.eclairage_cuisine sera appelée. Dans le cas contraire, une méthode générique comme **self.eclairage_generic** sera utilisée avec un paramètre **has_devices=True** pour déterminer si des appareils sont associés à cette pièce ou non. 
+
+##### 2.5.16 toogle_device_states()
+
+Cette technique est chargée de la gestion dynamique de l'état des dispositifs. 
+
+Elle considère un paramètre crucial.**stat_key** qui correspond à une clé de l'état d'un équipement spécifique dans un dictionnaire self. État des dispositifs 
+
+On ajuste la valeur liée à la clé state_key dans le dictionnaire self.device_states.  
+
+Si l'état de l'appareil est vrai, on le change en faux et vice versa. 
+
+L'utilisation du not dans une opération logique inverse l'état actuel, facilitant ainsi la transition entre deux états. 
+
+Par la suite, nous actualisons la couleur du bouton. 
+
+Si l'état de l'appareil est vrai, la couleur du bouton passe à vert, signalant que l'appareil est en marche.  
+
+Si l'etat de l'appareil est False la couelur du bouton devient rouge signalant que l'appareil est desactive 
+
+Par la suite, nous procédons à une actualisation visuelle du bouton. Nous vérifions si la clé **state_key** est déjà présente dans le dictionnaire **self.device_buttons**, qui stocke les boutons des appareils. 
+
+Si le bouton est présent, la méthode actualise son arrière-plan ou autrement dit sa couleur de fond en fonction de l'état de l'appareil. 
+
+On utilise la méthode **config(bg=new_color)** de Tkinter pour modifier la couleur d'arrière-plan du bouton. Cela permet à l'utilisateur de manière visuelle de constater instantanément l'état de l'appareil, qu'il soit allumé ou éteint. 
+
+Pour faire simple, la fonction toggle_device_state permet de passer l'état d'un appareil de « activé » à « désactivé », tout en actualisant de manière dynamique l'interface utilisateur pour illustrer ce changement en temps réel. 
+
+Elle actualise le dictionnaire self.device_states afin de suivre l'état des dispositifs et change la couleur du bouton dans l'interface graphique pour donner un retour visuel rapide à l'utilisateur. 
+
+Cette approche illustre la gestion d'état et l'interaction dynamique dans le cadre d'une application de domotique.
+
+##### 2.5.17 eclairage_generic()
+
+Cette méthode est chargée de la gestion de l'interface utilisateur pour le contrôle de l'éclairage et des dispositifs connectés dans une pièce générique.
+
+Initialement, comme pour chaque fenêtre, nous construisons l'en-tête en employant **create_top_frame()**.
+
+Suite à cela, nous construisons une Frame pour accueillir les éléments interactifs. Deux sous-frames sont ensuite définies : une « devices_frame » destinée à contenir les boutons des appareils connectés, et une « thermometer_frame » pour l'affichage de la température. 
+
+Suite à cela, nous concevons un bouton pour gérer la lampe en utilisant un bouton interactif pour sa commande. 
+
+L'image de la lampe est obtenue via **self.images.get("lamp")**. Si la lampe est allumée, la couleur de fond sera verte, sinon elle sera rouge.  
+
+Le bouton est associé à la méthode **toogle_device_state** qui change son état à chaque clic. 
+
+Le bouton est conservé dans **self.device_buttons** afin d'être actualisé de manière dynamique.
+
+Pour la gestion des appareils connectés, si la pièce comprend d'autres appareils (**has_devices=True**), un bouton additionnel est intégré pour nous orienter vers une autre interface de gestion des appareils connectés. 
+
+Nous employons un scénario de référence.  
+
+Si la pièce en question est, par exemple, une cuisine, nous créons deux nouveaux boutons pour contrôler les volets et les portes. 
+
+La condition vérifie si la pièce est bien la cuisine ou une version personnalisée de type cuisine. 
+
+Les boutons seront initialisés avec une image indiquant leur état ouvert ou fermé. 
+
+Chaque bouton est associé à une fonction de basculement **toogle_volet** et **toogle_porte**.
+
+Concernant la représentation du thermomètre et l'initialisation d'une classe **ThermometerFrame**, nous faisons appel à cette dernière afin de créer le thermomètre. 
+
+On ajoute finalement un bouton de retour à la fin, qui nous permettra de revenir à la section des pièces.  
+
+Cela nous donnera la possibilité d'améliorer la navigation en autorisant l'utilisateur à passer aisément d'une pièce à l'autre. 
+
+##### 2.5.18 eclairage_chambre()
+
+Cette technique est une fonction d'abstraction qui facilite la gestion de l'éclairage et d'autres fonctionnalités d'une pièce. Elle s'appuie sur la méthode **eclairage_generic** en lui fournissant un paramètre **has_devices=True**.  
+
+Elle précise que la chambre est équipée non seulement de lampes et d'un thermomètre, mais également d'autres dispositifs connectés, ce qui nous donne l'opportunité d'ajouter un bouton supplémentaire pour leur gestion. 
+
+Cette méthode repose sur le principe de décomposition du code, assurant ainsi une maintenabilité accrue et évitant la répétition de logique entre divers éléments. 
+
+En regroupant cette gestion sous une méthode unique, il devient aisé d'intégrer ou de modifier des fonctionnalités sans affecter la totalité de notre code. 
+
+En outre, en adoptant ce modèle, nous bénéficions d'une évolutivité innée, car il nous suffit de mettre en place des méthodes dérivées telles que 'eclraige_chambre_enfant' pour incorporer des dispositifs spécifiques sans altérer la structure fondamentale. 
+
+En résumé, **eclairage_chambre()** sert de wrapper qui intègre la logique pour une chambre spécifique, garantissant ainsi une cohérence avec les autres pièces.
+
+
+##### 2.5.19 eclairage_chambre2()
+
+Cette méthode adopte la même approche que **eclairage_chambre**, en faisant appel à une fonction générique avec l'argument **has_devices = True**.
+
+Ceci implique que la chambre 2 sera équipée de lampes, d'un thermomètre et d'autres équipements. 
+Cette méthode modulaire offre la possibilité de concentrer le comportement partagé par tous les éléments équipés de dispositifs intelligents, évitant ainsi la redondance du code et garantissant une maintenabilité supérieure.
+
+Grâce à l'emploi d'un enveloppeur autour de **eclraige_generic**, cette fonction nous offre la possibilité d'intégrer aisément des caractéristiques spécifiques à la chambre 2 si besoin, sans altérer la structure sous-jacente. 
+
+Elle nous assure également une cohérence dans la présentation et la gestion des équipements.
+
+##### 2.5.20  eclairage_bureau()
+
+Cette approche est une mise en œuvre spécifique pour la gestion d'une pièce. 
+
+Elle fait appel à une fonction générique **eclairage_generic** avec l'argument **has_devices=True**, signifiant que la pièce comprend des appareils connectés en plus des lampes et du thermomètre.
+
+Cette méthode nous autorisera à gérer les équipements de manière centralisée, tout en garantissant l'uniformité de l'interface utilisateur pour les diverses composantes de notre système. 
+
+L'emploi d'une fonction générique nous aidera à minimiser la répétition du code et à simplifier l'intégration de nouvelles fonctionnalités ou la modification de l'interface sans qu'il soit nécessaire de procéder à une refonte majeure. 
+
+##### 2.5.21 eclairage_cuisine()
+
+La fonction eclairage_cuisine(self, room) est conçue pour gérer l'éclairage de la cuisine en invoquant la méthode générale eclairage_generic avec l'argument has_devices=True, indiquant que la cuisine est équipée de dispositifs connectés outre son éclairage.
+
+Cette méthode modulaire encourage la réutilisation du code tout en garantissant une cohérence dans la gestion des éléments du système de domotique. 
+
+Par ailleurs, puisque la cuisine peut comporter des dispositifs supplémentaires comme des volets ou des portes intelligentes, la fonction générique est prévue pour gérer ces éléments particuliers si besoin. 
+
+En employant cette approche, la conception du code demeure adaptable et aisément extensible pour l'intégration ultérieure de nouvelles caractéristiques ou modifications sans perturber l'intégrité du système.
+
+##### 2.5.22 eclairage_salon()
+
+La méthode eclairage_salon(self, room) gère l'éclairage du salon en invoquant la fonction générique eclairage_generic avec l'argument **has_devices=True**, ce qui signifie que cette pièce dispose non seulement de lampes, mais aussi d'autres dispositifs connectés. 
+
+Cette mise en œuvre, adoptant une approche modulaire, assure une gestion cohérente des divers composants du système de domotique tout en réduisant la redondance du code.
+
+Cette abstraction permet au salon d'avoir les mêmes caractéristiques que les autres pièces équipées de dispositifs connectés, facilitant ainsi l'ajout ou la modification d'équipements sans compromettre la structure globale du programme.
+
+Cette approche s'intègre dans une vision progressive où chaque élément peut être traité de manière dynamique avec une logique partagée, ce qui améliore la capacité de maintenance et l'adaptabilité du code.
+
+##### 2.5.23 eclairage_bain()
+
+La fonction eclairage_bain(self, room) est responsable du contrôle de l'éclairage dans la salle de bain, en se basant sur la méthode générale eclairage_generic. 
+
+En spécifiant **has_devices=True**, cela signifie que la salle de bains est équipée non seulement d'un système d'éclairage, mais également de divers dispositifs connectés qui peuvent être gérés à travers l'interface utilisateur. 
+
+Cette approche modulaire facilite la gestion centrale des composants dotés de dispositifs intelligents tout en garantissant une structure du code à la fois cohérente et évolutive. 
+
+Avec cette mise en œuvre, l'intégration de nouvelles fonctionnalités ou équipements se réalise sans affecter l'architecture générale, ce qui facilite la maintenance et favorise la réutilisation du code.
+
+##### 2.5.24 toogle_volet()
+
+Cette technique nous autorisera à contrôler l'ouverture et la fermeture des volets d'une pièce. 
+
+Elle débute par l'identification de la clé d'état correspondante dans le dictionnaire self. états_des_appareils 
+
+Si la clé est présente, elle est utilisée directement. 
+
+Dans le cas contraire, cette méthode cherche activement un élément personnalisé et crée la clé correspondante en y ajoutant « _volet ». 
+
+Ensuite l'etat du volet est inverse true pour ferme et false pour ouvert puis l'image associe au bouton est mise a jour en fonction du nouvel etat affichant soit "volet_ferme" soit "volet_ouvert"
+
+En utilsiant ce type de methode on assure une gestion dynamique des volets adaptee aussi bien aux pieces predfeinies qu'aux pieces ajotues par l'utilisateur 
+ 
+
+##### 2.5.25 toogle_porte()
+
+La fonction toggle_porte(self) est chargée de l'ouverture et de la fermeture d'une porte dans une pièce
+
+Elle débute en contrôlant l'existence de la clé d'état « cuisine_porte » dans le dictionnaire self.device_states. 
+
+Dans le cas où elle est présente, cette clé est mise en œuvre.  
+
+Autrement, la méthode cherche un élément personnalisé de type « cuisine » parmi les éléments définis par l'utilisateur et produit dynamiquement la clé correspondante en y ajoutant « _porte ».
+
+Puis, l'état de la porte est inversé (de True pour fermé à False pour ouvert, ou inversement). 
+
+Finalement, l'image liée au bouton de la porte est actualisée pour représenter l'état actuel, montrant soit « porte_fermee », soit « porte_ouverte ». 
+
+Cette approche autorise la gestion dynamique de l'état de la porte pour les éléments prédéfinis ou intégrés par l'utilisateur.
+
+##### 2.5.26 toogle_camera()
+
+La fonction toogle_camera(self) est chargée de l'ouverture et de la fermeture d'une camera dans une pièce
+
+Elle commence par vérifier la présence de la clé d'état dans le dictionnaire self.device_states. 
+
+Si elle est disponible, cette clé est utilisée.  
+
+Sinon, la méthode recherche un élément spécifique de type « cuisine » parmi les éléments définis par l'utilisateur et génère dynamiquement la clé correspondante en y ajoutant « _camera ».
+
+Ensuite, l'état de la caméra est inversé (de True pour fermé à False pour ouvert, ou vice versa). 
+
+En fin de compte, l'image associée au bouton de la porte est mise à jour pour refléter l'état actuel, indiquant soit « camera_ferme », soit « camera_ouverte ». 
+
+Cette méthode permet une gestion dynamique de l'état de la porte pour les éléments prédéfinis ou ceux intégrés par l'utilisateur.
+
+
+##### 2.5.27 appareils_generic()
+
+La méthode appareils_generic(self, room) est essentielle pour la gestion et l'interaction avec les dispositifs domotiques liés à une pièce spécifique, qu'elle soit standardisée ou sur mesure. 
+Elle s'initie en identifiant le genre de la pièce grâce à la variable room.  
+
+Si l'élément est sur mesure (c'est-à-dire qu'il figure dans la liste self.custom_rooms), la méthode s'efforce de déterminer sa nature précise. 
+
+Pour y parvenir, elle parcourt la liste self.custom_rooms et, pour chaque élément, compare le nom de la pièce (r[0]) avec l'argument room. 
+
+Si une correspondance est détectée, elle obtient et attribue le type de l'élément en se servant de r[1]. 
+
+Dans le cas où la pièce n'est pas sur mesure, un mappage standard est appliqué pour assigner un type de pièce en fonction du nom de la pièce (room). 
+
+Par exemple, on associera « chambre » ou « chambre2 » au type « chambre », et « cuisine » au type « cuisine », etc.
+
+Par la suite, après avoir identifié le type de la pièce, la méthode élabore un dictionnaire nommé devices_dict, qui associe chaque genre de pièce à une liste d'appareils spécifiques. 
+
+Ce glossaire comprend des clés comme « salle de séjour », « cuisine », « bureau », et ainsi de suite. Chaque clé est associée à une série de paires de tuples qui symbolisent les équipements (par exemple, (« climatiseur », « climatiseur ») pour un appareil de climatisation dans une chambre).
+
+Chaque entrée associe une clé d'appareil (comme « aircon ») à une clé ou un nom d'image spécifique, facilitant ainsi l'identification visuelle de l'appareil dans l'interface utilisateur.
+
+Une fois la liste d'appareils correspondant au type de la pièce obtenue, la méthode invoque la fonction create_device_page(self, room, "Appareil: {}", devices_dict[room_type]).  
+
+Cette fonctionnalité génère une page consacrée aux équipements de la chambre, en sélectionnant les appareils propres à cette pièce. 
+
+Elle exploite la fonctionnalité de construction de page pour produire dynamiquement l'interface utilisateur, montrant les appareils disponibles pour la chambre spécifiée.
+
+L'interface dispose de boutons qui donnent à l'utilisateur la possibilité d'allumer ou d'éteindre les appareils selon leur état actuel, tout en actualisant visuellement la situation de chaque appareil par le biais d'un changement de couleur du bouton ou de l'image liée à l'appareil. 
+
+Cela autorise une interaction directe avec les équipements, fournissant à l'utilisateur un outil intuitif et interactif pour contrôler son environnement domotique.
+
+Pour faire simple, la méthode appareils_generic prend en charge non seulement l'identification dynamique du type de pièce, mais également l'affichage dynamique des dispositifs domotiques propres à chaque type de pièce.
+
+Elle joue le rôle d'un administrateur de la page des appareils, faisant appel à des fonctions secondaires pour concevoir une interface et favoriser une interaction utilisateur, ce qui est crucial dans un système de domotique.
+
+##### 2.5.28 appareils_chambre()
+
+La méthode appareils_chambre(self, room) est une fonction spécifique pour la gestion des dispositifs dans une pièce donnée, en particulier, la chambre. 
+
+Elle invoque directement la méthode générale appareils_generic(self, room), chargée de l'affichage et de la gestion des dispositifs dans une pièce.
+
+Cette approche vise principalement à consolider l'appel de la logique générique gérant les appareils pour la chambre, facilitant ainsi la gestion spécifique de la chambre tout en exploitant le code partagé de la méthode **appareils_génériques.**
+
+Ainsi, l'intégration de appareils_chambre est très simple, n'exigeant aucun raisonnement additionnel ou traitement particulier. 
+
+Elle se limite à appeler la méthode appareils_generic, ce qui facilite l'affichage dynamique des dispositifs de la chambre et leur manipulation par le biais de boutons interactifs, comme défini dans **appareils_generic**.
+
+Cette structure illustre l'emploi de la réutilisation de code et de l'abstraction, où les méthodes dédiées à une pièce (dans ce cas, la chambre) se bornent à invoquer des méthodes génériques pour gérer des fonctions partagées par toutes les pièces (telles que l'affichage des dispositifs, l'activation ou la désactivation, et la mise à jour des états). 
+
+Cela favorise la préservation d'un code à la fois modulaire et évolutif, un principe essentiel dans l'établissement de systèmes complexes.
+
+
+##### 2.5.29 appareils_chambre2()
+
+La fonction appareils_chambre2(self, room) est utilisée comme point d'accès pour la gestion des équipements liés à la pièce « chambre2 ».  
+
+Lors de l'invocation de cette méthode, le paramètre room est envoyé à la méthode générique appareils_generic(self, room), qui se charge d'afficher les appareils selon le type de pièce précisé. 
+
+La valeur du paramètre room peut correspondre à n'importe quelle pièce spécifiée dans l'application, telle que « chambre2 », « chambre », « cuisine », etc.  
+
+Quand cette méthode est invoquée avec le paramètre « chambre2 », la méthode appareils_generic exploite ce paramètre pour se référer à un dictionnaire devices_dict qui renferme les dispositifs liés à chaque genre de pièce. 
+
+Par exemple, pour la pièce « chambre2 », le dictionnaire mentionne des équipements tels que la lampe de nuit et le ventilateur.  
+
+La méthode appareils_generic obtient ces dispositifs et les présente à l'utilisateur. 
+
+Pour résumer, **appareils_chambre2(self, room)** fait office de conteneur autour de la méthode générique, permettant ainsi la gestion des appareils pour des pièces spécifiques sans nécessité de réécriture du code pour chaque pièce.
+
+##### 2.5.30 appareils_cuisine()
+
+La méthode appareils_cuisine(self, room) est une implémentation spécifique pour gérer les La méthode appareils_cuisine(self, room) est une mise en œuvre spécifique destinée à la gestion des équipements électroniques dans l'espace « cuisine ». 
+
+Elle opère en invoquant une méthode générique appelée appareils_generic(room), à laquelle elle passe comme argument la pièce concernée, dans ce cas, « cuisine ». 
+
+Cette méthode s'appuie sur une structure modulaire où chaque élément est géré de façon similaire à l'aide de la technique générique.  
+
+Concrètement, appareils_generic gère la présentation et la gestion des équipements liés à cette pièce en obtenant la liste des appareils de cuisine à partir d'un dictionnaire préétabli, comprenant des éléments tels que le lave-vaisselle, le four, la cafetière et d'autres dispositifs propres à cet espace. 
+
+Ce dispositif favorise la consolidation de la gestion des appareils divers dans une fonction unique, tout en adaptant le fonctionnement de chaque pièce grâce à des sous-méthodes telles que appareils_cuisine.
+
+Cette technique garantit une administration aisée et évolutive des dispositifs dans l'interface utilisateur, en rendant possible l'ajout aisé de nouveaux équipements ayant des configurations semblables.
+
+
+##### 2.5.31 appareils_salon()
+
+La méthode appareils_salon(self, room) opère de façon comparable aux autres méthodes de gestion d'appareils, notamment à la méthode appareils_cuisine.  
+
+Il est chargé de la gestion des appareils dans la pièce appelée « salon ». 
+
+Toutefois, elle n'intègre pas de logique spécifique au salon en question, puisqu'elle fait directement appel à la méthode générale appareils_generic(room). 
+
+Cette approche universelle s'occupe de la gestion de l'affichage et du contrôle des dispositifs pour chaque pièce, selon le type de pièce fourni en argument. 
+
+Ainsi, quand on appelle appareils_salon avec l'argument « salon », cette méthode appelle à son tour la méthode appareils_generic avec le même argument « salon », permettant ainsi d'obtenir la liste des appareils liés à cet espace.  
+
+Cette liste comprend des équipements tels que la lampe, la prise intelligente, les haut-parleurs, la télévision et le ventilateur, qui sont spécifiés dans un dictionnaire associant les types de pièces aux appareils disponibles. 
+
+De cette façon, la méthode appareils_salon facilite une administration uniforme et centralisée des dispositifs dans le salon tout en rendant l'élargissement du code vers d'autres espaces plus simple grâce à la réutilisation d'une structure de gestion générique identique.
+
+
+##### 2.5.32 appareils_bain()
+
+La méthode appareils_bain(self, room) respecte le même processus que les autres méthodes de gestion des équipements dans des lieux spécifiques, tels que appareils_salon ou appareils_cuisine. 
+
+Elle permet de gérer les dispositifs dans l'espace « salle de bain » en invoquant la méthode générique appareils_generic(room) avec l'argument room, qui ici serait « bain ». 
+
+Cette méthode favorise la consolidation de la gestion des équipements pour chaque pièce et prévient la redondance du code. 
+
+La méthode appareils_generic se basera sur un dictionnaire établi au préalable qui associe les différents types de pièces à leurs appareils correspondants.  
+
+Concernant la « salle de bain », le dictionnaire référence des équipements comme un miroir, un éclairage intelligent, une prise intelligente, un aspirateur, une machine à laver et un chauffe-eau.  
+
+En transmettant « bain » à la méthode universelle, tous ces dispositifs sont administrés et leur condition est actualisée ou vérifiée.
+
+Cela offre une structure à la fois cohérente et adaptable, tout en facilitant l'ajout d'équipements supplémentaires ou la modification de matériel dans une pièce spécifique, sans perturber le fonctionnement principal du programme. 
+
+En résumé, la méthode appareils_bain permet de gérer de manière centralisée les appareils dans la salle de bain en réutilisant la logique générique définie dans appareils_generic.
+
+##### 2.5.33 appareils_bureau()
+
+La méthode appareils_bureau(self, room) adopte également la même structure que les autres méthodes dédiées aux pièces, telles que appareils_salon ou appareils_cuisine.  Cette méthode est élaborée pour s'occuper des appareils situés dans la pièce « bureau ». 
+
+Elle invoque la méthode générique appareils_generic(room), en lui fournissant le nom de la pièce, ici « bureau », comme paramètre.
+
+Cela facilite la gestion des dispositifs dans le bureau, à l'instar des autres pièces.
+
+L'approche appareils_generic se réfère à un dictionnaire qui associe chaque catégorie de pièce à ses appareils correspondants. 
+
+Concernant le bureau, ce dictionnaire inclut des équipements comme la lampe de bureau, la prise intelligente, les haut-parleurs et le tableau blanc.  
+
+Quand on appelle la fonction appareils_generic en passant « bureau » comme paramètre, celle-ci obtient la liste des appareils présents dans cette pièce et les administre selon leur condition (on/off, connecté/déconnecté, etc.).
+
+Cela assure la conservation d'une structure propre et modulaire, où l'intégration de nouveaux équipements ou la modification d'un élément précis n'affecte pas la globalité du programme. 
+
+Par exemple, lorsque l'on souhaite ajouter un nouvel équipement au bureau, il suffit de l'incorporer dans le répertoire des équipements sans nécessiter de modification de la logique de contrôle ou de gestion des autres éléments.  
+
+Pour faire bref, la méthode des appareils_bureau garantit une gestion logique et progressive des dispositifs dans le bureau en se servant de la méthode générique.
+
+##### 2.5.34 add_device_popup()
+
+Cette approche nous permettra à présenter une fenêtre contextuelle **TopLevel**, facilitant l'ajout d'un nouvel appareil à une pièce particulière dans notre système de domotique.
+
+La fenêtre contextuelle est configurée avec un titre et une configuration de couleur (bg="1E3A8A"), et un effet modal est mis en place grâce à **popup.grap_set()**, bloquant l'interaction avec la fenêtre principale tant que la pop-up reste ouverte. 
+
+L'interface dispose d'étiquettes et d'un champ de saisie **Entry** qui donne à l'utilisateur la possibilité de spécifier le nom du nouvel appareil. 
+ 
+La fonction interne **submit()** est conçue pour gérer la validation et l'ajout de l'appareil. Elle débute par la récupération et la normalisation du nom de l'appareil saisi via **strip().lower()**. 
+
+Ensuite, nous réalisons différentes vérifications telles que la validation du champ. En d'autres termes, nous empêchons l'insertion d'un appareil sans nom en affichant un message d'erreur via **messagebox.showerror**. 
+
+De plus, nous contrôlons l'unicité de l'appareil.  
+
+L'appareil ne doit pas être présent dans la pièce, c'est pourquoi nous employons la méthode **get_room_template(room-type)["devices"]** pour obtenir les équipements modélisés de la pièce et les fusionner avec ceux déjà inscrits.  **self.room_manager.retrieve_devices(room)**  
+
+Si l'équipement est déjà en place, une alerte d'erreur apparaît. 
+
+Si toutes les vérifications sont concluantes, l'appareil est intégré grâce à **self.room_manager.add_device(room , device_name)** et son état initial est consigné sous **self.device_states[f"{room}_{device_name}"] = False**.
+
+En outre, si aucune image spécifique n'est assignée à cet appareil dans la pièce, une image générique sera utilisée. 
+
+**self.images["objet_connecte"]** est attribuée à lui.
+
+La fenêtre pop-up est finalement fermée grâce à **popup.destroy()**, et l'interface principale est actualisée par **self.switch_frame(lambda: self.appareils_generic(room))** afin de refléter la nouvelle insertion. 
+
+Deux boutons sont également disponibles, **Soumettre**, qui va initier la validation et l'ajout, et le bouton **Annuler**, qui fermera simplement la fenêtre sans apporter de modifications.
+
+Les deux boutons sont créés en utilisant **tk.Button**.
+
+##### 2.5.35 remove_device_popup()
+
+Cette technique nous autorisera à présenter simultanément une fenêtre contextuelle afin d'éliminer un dispositif personnalisé dans notre système de domotique. 
+
+On débute en extrayant la liste des appareils consignés dans la pièce via **self.room_manager.get_devices(room)**. 
+
+Si aucun équipement n'est détecté, un message d'information est affiché et l'action est annulée. 
+
+Sinon, on crée une fenêtre contextuelle avec un titre et une configuration visuelle pour garantir une interface cohérente. De plus, nous mettons en place un menu déroulant **OptionMenu** pour donner à l'utilisateur la possibilité de choisir l'appareil à supprimer. 
+
+Une fonction interne « delete() » gère la suppression, elle récupère le nom de l'appareil choisi et fait appel à « self.room_manager.remove_device(room, device_name) » pour le retirer de la gestion des pièces. 
+
+Elle élimine aussi toutes les mentions liées à l'appareil dans **self.device_states** (son statut on/off), **self.device_buttons** (les boutons interactifs) et **self.images** (l'image présentée sur l'interface). 
+
+Après la suppression, la fenêtre contextuelle se ferme et l'interface utilisateur est actualisée grâce à **self.switch_frame(lambda: self.appareils_generic(room))** pour montrer les changements en direct.
+
+Dans la fenêtre contextuelle, deux boutons sont inclus : l'un nommé **Supprimer** pour effectuer la suppression, et l'autre intitulé **Annuler**, qui offre la possibilité de fermer la fenêtre sans apporter de changements. 
+
+##### 2.5.36 Ajout d'un Appareil 
+
+L’ajout d’appareils personnalisés dans l’application SmartHome a été conçu pour offrir une extensibilité maximale au système domotique, permettant aux utilisateurs d’adapter chaque pièce à leurs besoins spécifiques. 
+
+Cette fonctionnalité repose sur une interaction entre la classe RoomManager et l’interface graphique développée avec Tkinter, garantissant une gestion cohérente des données et une expérience utilisateur intuitive. 
+
+Dans RoomManager, la structure de données JSON existante, initialement composée des clés "rooms" et "devices", sert de base pour stocker les appareils associés à chaque pièce. 
+
+La méthode add_device a été implémentée pour enrichir dynamiquement cette structure : elle prend en paramètres le nom de la pièce (room_name) et le nom de l’appareil (device_name), vérifie que l’appareil n’existe pas déjà dans la liste correspondante via une condition if device_name not in self.data["devices"][room_name], puis l’ajoute à la liste self.data["devices"][room_name] avant de sauvegarder les modifications dans le fichier JSON avec json.dump. 
+
+Cette approche assure une persistance des données et évite les doublons, tandis que la méthode complémentaire get_devices permet de récupérer la liste des appareils pour une pièce donnée, facilitant leur affichage ou leur manipulation ultérieure.
+
+L’ajout d’un appareil est initié via l’interface utilisateur grâce à la méthode add_device_popup, qui crée une fenêtre modale (Toplevel) spécifique à la pièce sélectionnée. 
+
+Cette fenêtre présente un champ de saisie (Entry) où l’utilisateur entre le nom de l’appareil, accompagné de deux boutons : "Soumettre" et "Annuler". Lors de la soumission, la fonction submit récupère le texte saisi, le normalise en minuscules avec strip().lower() pour uniformité, et effectue plusieurs validations : elle vérifie que le nom n’est pas vide via une condition if not device_name, et qu’il n’existe pas déjà parmi les appareils prédéfinis (issus du modèle de pièce via get_room_template) ou personnalisés (récupérés par get_devices), affichant une boîte d’erreur (messagebox.showerror) en cas d’échec. 
+
+Si valide, le nom est transmis à add_device, et un état initial éteint (False) est assigné à l’appareil dans le dictionnaire self.device_states sous la clé f"{room}_{device_name}". 
+
+Pour l’affichage graphique, une image par défaut (objet_connecte) est attribuée à l’appareil dans self.images[room] si aucune image spécifique n’est disponible, assurant une représentation visuelle cohérente dans l’interface.
+
+L’intégration de ces nouveaux appareils dans l’application est ensuite reflétée dans la page appareils_generic, où la liste des appareils est générée dynamiquement en combinant les appareils prédéfinis du modèle de pièce (via get_room_template) et les appareils personnalisés (via get_devices). 
+
+Chaque appareil est affiché sous forme de bouton avec une image et un état visuel (vert pour allumé, rouge pour éteint), créé avec tk.Button et stocké dans self.device_buttons pour permettre une mise à jour en temps réel via la méthode toggle_device_state. 
+
+Cette méthode inverse l’état booléen dans self.device_states et ajuste la couleur du bouton correspondant, assurant une synchronisation entre les données internes et l’interface. 
+
+Le processus est complété par un rafraîchissement de la page après ajout, grâce à switch_frame, offrant une transition fluide et une visualisation immédiate du nouvel appareil. 
+
+Cette implémentation combine une gestion robuste des données avec une interface réactive, respectant les principes de modularité et d’extensibilité, tout en offrant une validation rigoureuse pour maintenir l’intégrité du système domotique.
+
+##### 2.5.37 has_permissions()
+
+La méthode has_permission(self, required_role) est conçue pour vérifier si l'utilisateur actuel dispose des permissions suffisantes pour effectuer une action donnée, en se basant sur une hiérarchie de rôles bien définie. 
+
+Elle commence par définir un dictionnaire role_hierarchy qui attribue une valeur numérique à chaque rôle : "user" vaut 0, "manager" vaut 1, et "admin" vaut 2, établissant ainsi une échelle de privilèges où les administrateurs ont le niveau le plus élevé. 
+
+Ensuite, elle récupère le niveau de l'utilisateur actuel en cherchant son rôle (self.current_user_role) dans ce dictionnaire avec la méthode get(), qui renvoie 0 par défaut si le rôle n'est pas trouvé, assurant une gestion sécurisée des cas inattendus. De manière similaire, elle détermine le niveau requis pour le rôle passé en paramètre (required_role), également avec une valeur par défaut de 0 si le rôle est inconnu. 
+
+Enfin, la méthode compare ces deux niveaux en utilisant l'opérateur >= : si le niveau de l'utilisateur actuel est supérieur ou égal au niveau requis, elle renvoie True, indiquant que l'utilisateur a les permissions nécessaires ; sinon, elle renvoie False. 
+
+Cette approche permet une vérification flexible et hiérarchique des autorisations, facile à étendre si de nouveaux rôles sont ajoutés, tout en garantissant que les utilisateurs de niveau supérieur héritent automatiquement des droits des niveaux inférieurs.
+
+##### 2.5.38 show_permission_error()
+
+La méthode show_permission_error(self) est une fonction simple et directe conçue pour informer l'utilisateur qu'il ne dispose pas des autorisations nécessaires pour effectuer une action spécifique dans l'application. 
+
+Elle utilise la fonction messagebox.showerror du module tkinter, qui affiche une boîte de dialogue d'erreur graphique à l'écran. 
+
+Cette boîte de dialogue porte le titre "Permission Refusée", clairement indiqué comme premier argument, ce qui signale immédiatement à l'utilisateur la nature du problème. Le second argument, "Vous n'avez pas les permissions nécessaires pour cette action.", fournit un message explicatif en français, précisant la raison de l'échec de l'action sans entrer dans des détails techniques complexes, rendant l'information accessible à tous les utilisateurs, quel que soit leur niveau de compétence. 
+
+Cette méthode ne prend aucun paramètre supplémentaire hormis self, car elle est destinée à être appelée dans des contextes où une vérification de permission a déjà échoué, comme dans les méthodes toggle_device_state ou drag_thermometer, servant ainsi de mécanisme standardisé pour signaler les restrictions d'accès dans l'interface utilisateur de manière cohérente et conviviale.
+
+##### 2.5.39 scenarios_page()
+
+La méthode scenarios_page(self) est une fonction qui construit et affiche une interface graphique pour la gestion des scénarios dans une application, mais elle est strictement réservée aux utilisateurs ayant un rôle d'administrateur. 
+
+Elle commence par vérifier les permissions de l'utilisateur actuel en appelant self.has_permission("admin"). 
+
+Si cette vérification échoue (c’est-à-dire si l’utilisateur n’est pas un administrateur), la méthode affiche un message d’erreur via self.show_permission_error(), redirige l’utilisateur vers la page des pièces avec self.switch_frame(self.page_pieces), puis s’arrête immédiatement avec return, empêchant tout accès non autorisé. 
+
+Si l’utilisateur est un administrateur, la méthode poursuit en créant une interface structurée. 
+
+Elle appelle d’abord self.create_top_frame() pour initialiser un cadre supérieur, puis ajoute un titre "Gestion des Scénarios" avec un label stylisé (texte blanc, fond bleu foncé "#1E3A8A", police personnalisée) centré grâce à pack(pady=20). 
+
+Ensuite, un cadre scenarios_frame est créé pour contenir la liste des scénarios, également avec un fond bleu foncé, et positionné avec pack(expand=True, pady=20) pour occuper l’espace disponible. La méthode récupère la liste des scénarios via self.room_manager.get_scenarios(). Si cette liste est vide, un message "Aucun scénario créé" s’affiche dans le cadre. Sinon, pour chaque scénario, un sous-cadre est généré dynamiquement, contenant le nom du scénario (affiché via un label) et deux boutons :
+
+"Activer" (vert, qui appelle self.activate_scenario avec le scénario en paramètre) et "Supprimer" (rouge, qui appelle self.delete_scenario avec le nom du scénario), tous alignés à gauche avec pack(side="left"). 
+
+Enfin, un cadre button_frame est ajouté en bas pour un bouton "+ Ajouter un scénario" (qui ouvre une fenêtre via self.add_scenario_popup), et un bouton "Retour" (noir, qui ramène à la page des pièces) est placé séparément.
+
+Cette méthode organise ainsi une interface claire et fonctionnelle, tout en sécurisant l’accès aux seules personnes autorisées.
+
+##### 2.5.40 activate_scenario()
+
+La méthode activate_scenario(self, scenario) est conçue pour activer un scénario spécifique en appliquant une série d’actions prédéfinies sur différents appareils dans l’application, tout en mettant à jour l’interface graphique en conséquence. 
+
+Elle prend en paramètre un dictionnaire scenario contenant une liste d’actions sous la clé "actions". Pour chaque action dans cette liste, la méthode extrait trois informations : la pièce (room), l’appareil (device) et l’état souhaité (state), puis construit une clé unique state_key au format "room_device" (par exemple, "chambre_temp"). 
+
+Ensuite, elle traite chaque action selon le type d’appareil. Si l’appareil est une température (device == "temp"), elle met simplement à jour la valeur correspondante dans self.device_states[state_key] avec l’état fourni. 
+
+Si l’appareil est un volet, une porte ou une caméra (device in ["volet", "porte", "camera"]), elle met également à jour self.device_states[state_key], mais ajuste en plus l’apparence des boutons associés dans l’interface, si ces boutons existent (vérifié avec hasattr). Pour un volet, elle change l’image du bouton self.volet_button en "volet_fermee" ou "volet_ouvert" selon que state est True ou False, en utilisant le dictionnaire self.images. 
+
+De même, pour une porte, elle utilise "porte_fermee" ou "porte_ouverte" sur self.porte_button, et pour une caméra, "cameraOFF" ou "cameraON" sur self.camera_button. Pour tout autre appareil non spécifiquement géré, elle met à jour self.device_states[state_key] et, si un bouton correspondant existe dans self.device_buttons, elle change sa couleur de fond en vert ("green") si state est True, ou en rouge ("red") si state est False. 
+
+Une fois toutes les actions appliquées, une boîte de dialogue de succès s’affiche via messagebox.showinfo, indiquant que le scénario, identifié par son nom (scenario['name']), a été activé. 
+
+Enfin, la méthode redirige l’utilisateur vers la page des scénarios avec self.switch_frame(self.scenarios_page), assurant une transition fluide après l’activation.
+
+##### 2.5.41 delete_scenario()
+
+La méthode delete_scenario(self, scenario_name) est une fonction concise et efficace qui permet de supprimer un scénario spécifique de l’application et de rafraîchir l’interface ensuite. 
+
+Elle prend en paramètre le nom du scénario (scenario_name), qui sert d’identifiant unique pour localiser le scénario à supprimer. 
+
+La méthode appelle d’abord self.room_manager.delete_scenario(scenario_name), une fonction présumée de l’objet room_manager, qui gère la logique interne de suppression du scénario dans la base de données ou la structure de stockage de l’application, en le retirant de la liste des scénarios existants. 
+
+Une fois cette opération effectuée, la méthode utilise self.switch_frame(self.scenarios_page) pour rediriger l’utilisateur vers la page des scénarios, ce qui actualise automatiquement l’affichage pour refléter la suppression : la liste des scénarios, générée dynamiquement dans scenarios_page, ne contiendra plus le scénario supprimé. Cette approche minimaliste ne fournit pas de confirmation explicite à l’utilisateur (comme une boîte de dialogue), mais elle garantit une exécution rapide et une mise à jour immédiate de l’interface, laissant la responsabilité de la validation ou de la gestion des erreurs éventuelles à la méthode delete_scenario de room_manager.
+
+
+##### 2.5.42 add_scenario_popup()
+
+La méthode add_scenario_popup(self) est une fonction complexe qui crée une fenêtre contextuelle (popup) permettant à un administrateur de définir et d’ajouter un nouveau scénario à l’application, avec une interface interactive pour configurer des actions sur différentes pièces et appareils. 
+
+Elle commence par vérifier si l’utilisateur a le rôle d’administrateur via self.has_permission("admin") ; si ce n’est pas le cas, elle affiche une erreur avec self.show_permission_error() et s’arrête avec return. Si l’accès est autorisé, une fenêtre Toplevel est créée, titrée "Ajouter un Scénario", dimensionnée à 600x600 pixels, avec un fond bleu foncé ("#1E3A8A"), et elle capture le focus avec grab_set(). Un label "Créer un Nouveau Scénario" est affiché en haut, suivi d’un champ de saisie (Entry) pour le nom du scénario. 
+
+Un cadre actions_frame est ensuite ajouté pour contenir les actions, et une liste actions est initialisée pour suivre les éléments dynamiques.
+
+La fonction interne get_devices_for_room(room) détermine les appareils disponibles pour une pièce donnée en fonction de son type (ex. "cuisine", "salon"), en combinant des appareils standards ("lampe", "temp") avec ceux définis dans un modèle de pièce (self.get_room_template) et ceux gérés par self.room_manager.get_devices(room). 
+
+Elle ajoute des appareils spécifiques comme "volet" et "porte" pour certaines pièces, et "camera" pour d’autres, en éliminant les doublons avec list(set()). Une autre fonction interne, add_action(), permet d’ajouter dynamiquement une action : elle crée un cadre contenant un menu déroulant pour sélectionner une pièce (initialisé avec une liste de pièces fixes et personnalisées), un menu pour les appareils (mis à jour via update_device_menu en fonction de la pièce choisie), et un widget d’état qui varie selon l’appareil — un champ de saisie pour "temp" (initialisé à 20) ou un menu "True"/"False" pour les autres. Ces widgets sont liés par des traces (trace("w")) pour se mettre à jour automatiquement, et un bouton "×" permet de supprimer l’action.
+
+Le bouton "+ Ajouter une action" déclenche add_action(), tandis que submit() gère la validation et la soumission. Cette dernière vérifie que le nom du scénario n’est pas vide et n’existe pas déjà dans self.room_manager.get_scenarios(). 
+
+Elle parcourt ensuite les actions enregistrées dans actions, validant leur existence et convertissant les états : pour "temp", elle s’assure que la valeur est un entier entre 12 et 24°C, sinon elle affiche une erreur ; pour les autres appareils, elle convertit la chaîne "True"/"False" en booléen. Si aucune action n’est définie, une erreur est affichée. Une fois validé, le scénario est ajouté via self.room_manager.add_scenario(), la popup est fermée, et l’utilisateur est redirigé vers scenarios_page. Deux boutons finaux, "Soumettre" (vert) et "Annuler" (rouge), permettent respectivement de valider ou de fermer la fenêtre sans sauvegarde. 
+
+##### 2.5.43 Fonctionalité Scénarios
+
+L'intégration de la fonctionnalité de gestion des scénarios dans notre domotique a été réalisée afin de fournir aux utilisateurs un contrôle automatisé et personnalisé des appareils connectés, renforçant ainsi la flexibilité et l'efficacité du système domotique. 
+
+Cette fonctionnalité a été implémentée en modifiant la classe RoomManager, qui constitue le cœur de la gestion des données dans l'application.
+
+Initialement conçue pour gérer les pièces et leurs appareils via un fichier JSON, cette classe a été enrichie par l'ajout d'une nouvelle clé "scenarios" dans la structure de données self.data. 
+
+Cette clé contient une liste de dictionnaires, chacun représentant un scénario avec un nom unique et une liste d'actions associées, où chaque action est définie par un triplet : la pièce cible (room), l'appareil concerné (device), et l'état souhaité (state, booléen pour les appareils binaires ou entier pour la température). 
+
+Pour supporter cette extension, trois méthodes ont été ajoutées : add_scenario permet l'enregistrement d'un nouveau scénario en vérifiant l'unicité du nom et en sauvegardant les données dans le fichier JSON via json.dump, tandis que delete_scenario filtre la liste pour supprimer un scénario spécifié, et get_scenarios retourne la liste complète pour consultation. 
+
+Ces méthodes assurent une gestion persistante et fiable des scénarios, avec une sauvegarde automatique après chaque modification pour éviter toute perte de données.
+
+Côté interface utilisateur, la bibliothèque Tkinter a été exploitée pour développer une page dédiée, scenarios_page, accessible depuis l'écran principal des pièces via un bouton "Scénarios". 
+
+Cette page affiche dynamiquement les scénarios existants dans un cadre (Frame) en utilisant une boucle sur les données récupérées par get_scenarios. 
+
+Pour chaque scénario, un sous-cadre contient une étiquette (Label) affichant son nom, ainsi que deux boutons : "Activer" et "Supprimer". 
+
+Le bouton "Activer" est lié à la méthode activate_scenario, qui parcourt les actions du scénario et met à jour les états dans le dictionnaire self.device_states, tandis que "Supprimer" appelle delete_scenario pour effacer le scénario et rafraîchir l'affichage. 
+
+La création de nouveaux scénarios est gérée par le popup add_scenario_popup, une fenêtre modale (Toplevel) qui offre une interface intuitive pour définir les actions. 
+
+Ce popup inclut un champ de saisie (Entry) pour le nom du scénario et un cadre dynamique pour ajouter des actions via un bouton "+ Ajouter une action". Chaque action est représentée par un sous-cadre contenant trois widgets : un menu déroulant (OptionMenu) pour sélectionner la pièce parmi les pièces prédéfinies et personnalisées, un second OptionMenu pour choisir l'appareil, et un widget d'état ajustable. 
+
+Une fonction clé, get_devices_for_room, filtre les appareils disponibles en fonction de la pièce sélectionnée, combinant les appareils de base (lampe, température), ceux définis dans le modèle de pièce (get_room_template), les appareils personnalisés (via get_devices), et les extensions comme les volets ou caméras selon le type de pièce. 
+
+Cette liste est mise à jour dynamiquement grâce à des traces (trace) sur les variables Tkinter (StringVar), évitant ainsi toute sélection invalide.
+
+La gestion des états dans le popup est particulièrement sophistiquée : pour les appareils binaires (ex. : lampe, volet), un OptionMenu propose "True" ou "False", tandis que pour la température, un champ Entry permet de saisir une valeur entière entre 12 et 24°C, avec une validation stricte pour détecter les erreurs. 
+
+La méthode update_state_widget assure qu’un seul widget d’état est affiché à la fois en détruisant l’ancien avant de créer le nouveau, résolvant ainsi les problèmes de doublons visuels. 
+
+Lors de la soumission, les données sont collectées, validées (nom unique, actions non vides, température dans la plage autorisée), puis enregistrées via add_scenario. 
+
+Enfin, activate_scenario applique les actions en modifiant self.device_states et synchronise l’interface graphique : pour les appareils binaires, les boutons correspondants dans self.device_buttons changent de couleur (vert pour allumé, rouge pour éteint), tandis que les volets, portes et caméras ajustent leurs images via config. 
+
+Une boîte de message (messagebox) confirme l’activation réussie, offrant un retour utilisateur clair. 
+
+Cette implémentation garantit une gestion robuste, flexible et visuellement cohérente des scénarios, intégrant des principes de programmation orientée objet, de gestion événementielle, et de synchronisation entre données et interface, tout en répondant aux exigences d’un système domotique moderne.
+
+##### 2.5.44 Fonctionalité Permissions
+
+Dans notre application, nous avons mis en place un système de gestion des permissions qui dépend du type d'utilisateur. 
+
+Nous avons trois catégories d'utilisateurs : le **manager**, qui a la possibilité d'ajouter des chambres et ne peut ajuster la température que dans la chambre 2 ; l'**admin**, qui dispose de toutes les fonctionnalités et permissions ; et le **user**, qui n'a pour rôle que de modifier la température dans la chambre 2, représentant ici un enfant 
+
+Dans ce contexte, l'admin symbolise les parents de la maison.
+
+Tout d’abord, dans la fonction **create_room_selection_page**, qui génère la page de sélection des pièces, la liste **all_rooms** a été minutieusement revue pour ajuster les permissions. 
+
+Initialement, la pièce "chambre" était réservée aux administrateurs avec le tuple ("chambre", "chambre", "admin"), ce qui posait problème car les managers devaient y avoir accès. Cette entrée a été modifiée en ("chambre", "chambre", "manager"), permettant ainsi aux managers de voir et gérer cette pièce, tout comme les autres pièces telles que "cuisine", "bureau", "salon" et "bain", qui étaient déjà assignées au rôle "manager". 
+
+La pièce "chambre2" est restée accessible aux utilisateurs standards avec ("chambre2", "Chambre 2", "user"), assurant une distinction claire entre les niveaux d’accès. 
+
+Ensuite, dans la classe ThermometerFrame, qui gère l’interface du thermomètre, la logique d’interaction a été affinée pour restreindre le contrôle de la température. Avant, la condition if self.app.hasCommission("manager") or room == "chambre2" autorisait les managers à interagir partout, ce qui était trop permissif. 
+
+Elle a été remplacée par if (room == "chambre2") or self.app.has_permission("admin"), une vérification plus stricte qui limite le contrôle aux administrateurs dans toutes les pièces, sauf dans "chambre2", où les utilisateurs standards peuvent également agir. 
+
+Cette modification s’applique aux événements de glisser-déposer (drag_thermometer) liés au canvas (self.canvas.bind), assurant que seuls les utilisateurs autorisés peuvent ajuster la température via l’interface graphique.
+
+Dans la méthode toggle_device_state, qui gère l’activation ou la désactivation des appareils, des vérifications spécifiques par pièce ont été ajoutées pour renforcer les restrictions. 
+
+Le nom de la pièce est extrait de la clé state_key (au format "room_device") avec room = state_key.split("..")[0]. 
+
+Une condition a été insérée : si la clé contient "temp" (indiquant un contrôle de température) et que la pièce n’est pas "chambre2" (room != "chambre2"), alors seuls les administrateurs peuvent agir, vérifié par if not self.hasCommission("admin"). 
+
+Si cette condition échoue, une erreur est affichée avec self.showCommission_error() et l’exécution s’arrête (return). Une seconde vérification générale, if not (self.hasCommission("manager") or room == "chambre2"), bloque toute action sur d’autres appareils pour les utilisateurs sans permissions suffisantes, affichant également une erreur.
+
+Ces ajouts garantissent que le contrôle de la température est strictement limité hors de "chambre2" pour les non-administrateurs, tout en maintenant une gestion fluide des autres appareils par les managers.
+
+
+Enfin, dans la méthode drag_thermometer de la classe ThermometerFrame, une solution simple et efficace a été implémentée pour bloquer les managers tentant d’ajuster la température dans des pièces non autorisées. 
+
+Un contrôle initial vérifie si l’utilisateur est un manager (self.app.current_user_role == "manager") et si la pièce actuelle n’est pas "chambre2" (self.room != "chambre2"). 
+
+Si ces deux conditions sont vraies, une boîte de dialogue d’erreur s’affiche via messagebox.showerror("Permission Error", "Managers can only adjust temperature in Chambre"), et la méthode s’arrête avec return. Sinon, le code poursuit son exécution normale : la position y de la souris est limitée entre 20 et 250 (y = max(20, min(250, event.y))), la température est calculée avec la formule round(12 + ((250 - y) / 230) * 12) et stockée dans self.device_states["self.room]temp"], puis l’affichage est mis à jour avec self.update_thermometer(). 
+
+
+#### 2.6 Class RoomManager:
+
+##### 2.6.1 Initialisation de la Classe 
+
+Cette méthode est le constructeur de la classe RoomManager, elle s'exécute de façon automatique lorsqu'un objet de cette classe est instancié. 
+
+Elle initialise l'attribut **filename** qui contient le nom du fichier JSON utilisé pour la persistance des données des pièces.  Un attribut **rooms** est aussi défini comme une liste vide prévue pour recevoir les diverses salles sous forme de dictionnaire. 
+
+On fait ensuite appel à la méthode **load_rooms()** pour extraire les données du fichier **JSON**, assurant ainsi que l'état antérieur des salles est rétabli à chaque instanciation d'un nouvel objet **RoomManager**.
+
+##### 2.6.2 load_rooms()
+
+Cette méthode gère le chargement des informations relatives aux salles à partir du fichier JSON enregistré sous l'appellation **self.filename**.
+
+Elle commence à contrôler l'existence du fichier en utilisant **os.path.exists**.  Si le fichier existe, son contenu est ouvert en mode lecture **r** et les données JSON sont chargées dans l'attribut self.rooms via **json.load(f)**, transformant de cette façon le format JSON en une liste de dictionnaires exploitable par Python. 
+
+Si le fichier n'est pas encore présent, self.rooms est configuré comme une liste vide pour prévenir les erreurs liées à l'accès à un fichier qui n'existe pas. 
+
+##### 2.6.3 save_rooms()
+
+Cette méthode se charge de la sauvegarde de l'état actuel des salles dans un fichier JSON pour garantir la conservation des données entre différentes exécutions du programme. 
+
+Nous allons ouvrir le fichier déterminé dans self.filename en mode écriture **w**, ce qui va écraser son contenu actuel et garantir que les données restent à jour. 
+
+Nous employons alors **json.dump(self.rooms ,f)** pour transformer la collection de dictionnaires contenue dans self.rooms en un format JSON et le consigner dans le fichier. 
+
+Cette méthode est cruciale car elle assure que toute modification effectuée sur les salles, que ce soit l'ajout ou la suppression, est sauvegardée et pourra être rétablie lors de la prochaine ouverture de l'application. 
+
+##### 2.6.4 add_room()
+
+Cette approche nous aide à intégrer des pièces dans notre système de domotique en utilisant **RoomManager**. Deux paramètres seront nécessaires : le nom de la pièce et le type de pièce, qui déterminera la catégorie ou l'usage prévu pour la salle.
+
+Elle crée un dictionnaire qui contient ces informations puis l'insère dans la liste self.rooms en utilisant la méthode append.
+
+Après cela, elle invoque self.Save_rooms(), ce qui assure que la nouvelle salle sera enregistrée de façon persistante dans le fichier JSON. 
+
+Cette méthode prévient toute perte de données lors de l'arrêt ou du redémarrage de l'application. 
+
+##### 2.6.5 delete_room()
+
+Cette méthode nous autorisera à éliminer un élément précis de la liste des salles gérées, en acceptant comme argument le nom de l'élément qui correspond à celui que nous souhaitons retirer.
+
+Au lieu d'appliquer une suppression par index simple, elle utilise une compréhension de liste pour effectuer le filtrage elle-même. Les pièces sont retenues uniquement si leur nom ne correspond pas à **room_name**.
+
+Dès qu'une salle est identifiée par ce nom, elle est retirée de la liste. Une fois cette opération terminée, la méthode self.save_rooms() est invoquée pour garantir que la modification est bien reflétée dans le fichier JSON. 
+
+Cette démarche nous autorise à assurer la cohérence et l'actualisation des données, même après la clôture de la programmation. 
+
+##### 2.6.6 get_rooms()
+
+Cette approche nous donnera la possibilité d'obtenir l'inventaire des pièces dans un format utilisable plus tôt, plutôt que de renvoyer directement le contenu de self. 
+
+Nous appliquons donc une compréhension de liste pour extraire uniquement les valeurs des clés **name** et **type**, renvoyant ainsi une liste de tuples **(name, type)**. 
+
+Cette méthode nous apportera de nombreux bénéfices, elle facilitera l'accès à l'information via l'interface utilisateur tout en restreignant la visibilité de la structure interne des données, ce qui favorise l'encapsulation.
+
+#### 2.7 Lien entre les 3 Classes
+L’architecture de notre application s’appuie sur une conception orientée objet articulée autour de trois classes fondamentales : SmartHomeApp, RoomManager, et ThermometerFrame, dont les rôles, les relations d’héritage et les interactions garantissent une gestion modulaire et cohérente des fonctionnalités domotiques. 
+
+La classe SmartHomeApp, qui hérite implicitement de la classe de base Python object, constitue le noyau central de l’application, jouant le rôle d’un contrôleur global pour l’interface graphique développée avec Tkinter. 
+
+Elle est responsable de l’initialisation de la fenêtre principale via self.root, de la gestion des états des appareils dans le dictionnaire self.device_states, et de la navigation entre les pages grâce à la méthode switch_frame. 
+
+Lors de son initialisation dans init, SmartHomeApp crée une instance de RoomManager (self.room_manager = RoomManager()) pour déléguer la gestion des données persistantes des pièces, appareils, et scénarios, établissant ainsi une dépendance fonctionnelle sans héritage direct. 
+
+Cette relation permet à SmartHomeApp d’appeler des méthodes comme add_room, add_device, ou get_scenarios de RoomManager pour manipuler dynamiquement les entités du système, tout en synchronisant les états visuels (boutons, images) avec les données sous-jacentes. 
+
+Par exemple, lorsqu’un utilisateur active un scénario via activate_scenario, SmartHomeApp utilise les informations fournies par RoomManager pour mettre à jour self.device_states et ajuster l’interface en conséquence, illustrant une collaboration étroite entre ces deux classes.
+
+La classe RoomManager, également dérivée uniquement de object, fonctionne comme un gestionnaire de données autonome, encapsulant la logique de persistance dans un fichier JSON nommé dans self.filename. Son constructeur initialise une structure de données interne (self.data) qui contient les clés "rooms", "devices", et "scenarios", et elle charge ces données à partir du fichier via load_rooms. 
+
+Les méthodes comme save_rooms, add_room, delete_room, add_device, et add_scenario permettent de modifier cette structure et de la sauvegarder de manière persistante, assurant que les changements (ex. : ajout d’un appareil personnalisé) survivent aux redémarrages de l’application. 
+
+RoomManager ne dépend pas directement de SmartHomeApp, mais elle est conçue pour répondre à ses besoins en fournissant des interfaces simples (ex. : get_devices, get_scenarios) qui renvoient des données exploitables par l’interface graphique. Cette séparation des responsabilités suit le principe de modularité : RoomManager agit comme un modèle de données robuste, tandis que SmartHomeApp se concentre sur la présentation et l’interaction utilisateur, les deux classes communiquant via des appels explicites plutôt qu’un héritage hiérarchique.
+
+Enfin, la classe ThermometerFrame introduit un héritage explicite en dérivant de tk.Frame, une classe de la bibliothèque Tkinter, ce qui lui confère les propriétés d’un widget graphique personnalisé. 
+
+Conçue pour représenter et contrôler interactivement la température d’une pièce, elle est instanciée dynamiquement par SmartHomeApp dans des méthodes comme eclairage_generic ou appareils_generic pour chaque pièce équipée d’un thermomètre. Son constructeur (init) prend un paramètre parent (généralement un cadre de SmartHomeApp) et une référence à la pièce (room) pour lier son état à self.device_states de SmartHomeApp. 
+
+La méthode drag_thermometer implémente un mécanisme de glisser-déposer sur un Canvas, calculant la température via une équation linéaire basée sur la position verticale de la souris (entre 12 et 24°C), tandis que update_thermometre redessine le thermomètre avec des couleurs dynamiques (bleu, vert, rouge) reflétant la valeur actuelle. 
+
+Cette classe dépend de SmartHomeApp pour accéder et modifier les états via self.device_states[f"{room}_temp"], créant une relation de composition où SmartHomeApp intègre ThermometerFrame comme un composant réutilisable. 
+
+Par exemple, lorsqu’un utilisateur ajuste la température, ThermometerFrame met à jour self.device_states, et SmartHomeApp peut refléter ce changement ailleurs dans l’interface (ex. : dans un scénario).
+
+Ces trois classes forment un système cohérent où l’héritage est utilisé de manière ciblée (ThermometerFrame de tk.Frame) pour exploiter les capacités graphiques de Tkinter, tandis que les liens entre elles reposent sur des dépendances fonctionnelles et une composition. 
+
+SmartHomeApp orchestre l’ensemble en instanciant et coordonnant RoomManager et ThermometerFrame, assurant une synchronisation entre les données persistantes (gérées par RoomManager), les états dynamiques (self.device_states), et l’interface utilisateur (incluant ThermometerFrame). 
+
+Cette architecture respecte les principes de la programmation orientée objet, comme l’encapsulation (données internes à chaque classe), la modularité (séparation des rôles), et la réutilisabilité (composants comme ThermometerFrame), offrant une base solide pour l’extensibilité et la maintenance de l’application SmartHome.
+
+#### 2.8 Initialisation et Lancement de l'Application
+
+La structure **if __name__ == "__main__":** est une pratique courante en Python qui assure que certaines sections du code ne s'exécutent que lorsqu'elles sont directement lancées, et non lorsqu'elles sont importées dans un autre fichier. 
+Dans ce segment de code, une instance de la classe Tk de tkinter est instanciée, représentant ainsi la fenêtre principale de l'application. 
+
+Ce cadre fait office de récipient pour l'ensemble des éléments de l'interface graphique.  Par la suite, on instancie la classe SmartHomeApp en transmettant l'instance root comme paramètre.
+
+Cela autorise l'application à manipuler et à présenter les éléments interactifs au sein de la fenêtre.  Finalement, on invoque la méthode mainloop() sur l'entité root. 
+ 
+Cette méthode déclenche le cycle principal de l'application, qui demeure en fonctionnement jusqu'à ce que l'utilisateur ferme la fenêtre. 
+
+Ce cycle est chargé de gérer les événements, tels que les clics et les interactions de l'utilisateur, ce qui permet à l'interface de réagir aux actions en direct.

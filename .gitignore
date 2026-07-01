@@ -1,0 +1,40 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+
+# --- Environnements virtuels ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Données locales générées à l'exécution (ne pas versionner) ---
+*.db
+*.sqlite
+*.sqlite3
+rooms.json
+
+# --- Secrets / identifiants (ne jamais committer) ---
+credentials.json
+*.pem
+.env
+
+# --- IDE ---
+.idea/
+.vscode/
+*.iml
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- R (rapport du projet) ---
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
